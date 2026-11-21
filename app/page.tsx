@@ -8,6 +8,7 @@ import HowToOrder from "./components/HowToOrder";
 import Footer from "./components/Footer";
 import CartDrawer, { CartItem } from "./components/CartDrawer";
 import PosterModal from "./components/PosterModal";
+import ProductRecommenderChat from "./components/ProductRecommenderChat";
 import { Product } from "./data/products";
 
 export default function Home() {
@@ -99,6 +100,9 @@ export default function Home() {
         isOpen={isPosterOpen}
         onClose={() => setIsPosterOpen(false)}
       />
+
+      {/* Interactive AI Product Recommender Chat */}
+      <ProductRecommenderChat onAddToCart={handleAddToCart} />
 
       {/* Floating Bottom Quick Bar for Mobile */}
       <div className="fixed bottom-4 left-4 right-4 z-30 flex items-center justify-between gap-3 sm:hidden">
