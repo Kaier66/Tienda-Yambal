@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8D1DA;
+  --foreground: #1A1A1A;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1c1cb;
+}
+::-webkit-scrollbar-thumb {
+  background: #d88398;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c26980;
+}
