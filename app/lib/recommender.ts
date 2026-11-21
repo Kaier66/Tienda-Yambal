@@ -6,7 +6,6 @@ export interface RecommendationResult {
   followUpChips?: string[];
 }
 
-// Helper to find a product by ID
 function findById(id: string): Product | undefined {
   return YANBAL_PRODUCTS.find((p) => p.id === id);
 }
@@ -14,66 +13,64 @@ function findById(id: string): Product | undefined {
 export function getProductRecommendation(userQuery: string): RecommendationResult {
   const query = userQuery.toLowerCase().trim();
 
-  // 1. Piel grasa / mixta / brillo / acné / poros
+  // 1. Piel grasa / brillo / acné / poros
   if (
     query.includes("grasa") ||
     query.includes("brillo") ||
-    query.includes("poros") ||
-    query.includes("mixta") ||
     query.includes("acne") ||
     query.includes("acné") ||
+    query.includes("poros") ||
+    query.includes("mixta") ||
     query.includes("antibrillo") ||
     query.includes("toque seco")
   ) {
     const products = [
       findById("total-block-fluido-matificante"),
       findById("perfect-balance"),
-      findById("polvos-compactos-antiedad"),
     ].filter(Boolean) as Product[];
 
     return {
       reply:
-        "Para piel grasa o mixta con tendencia al brillo, lo ideal son fórmulas ligeras, no comedogénicas y con efecto matificante. Te recomiendo especialmente el protector solar con toque seco y la crema matificante con ácido salicílico para mantener tu cutis libre de grasa todo el día: 🌿✨",
+        "Para controlar el brillo, el exceso de sebo y los poros dilatados, necesitas texturas ligeras no comedogénicas que equilibren tu piel sin resecar:\n\n• 🧴 *Total Block Fluido Matificante SPF 50+*: Acabado toque seco antibrillo que dura hasta 12 horas en el rostro.\n• 🌿 *Perfect Balance Crema Matificante*: Hidratante diario con Ácido Salicílico y Niacinamida que reduce poros e imperfecciones.\n\n¡Ambos son el combo perfecto para mantener tu cutis fresco y mate todo el día! 🌿✨",
       suggestedProducts: products,
       followUpChips: [
-        "¿Cómo usar el Fluido Matificante?",
-        "Ver protectores solares",
-        "Rutina completa día y noche",
+        "🛡️ Diferencias Protectores Solares",
+        "💄 Labiales mate intransferibles",
+        "🧴 Rutina para arrugas y líneas",
       ],
     };
   }
 
-  // 2. Líneas de expresión / arrugas / antiedad / firmeza / madura / flacidez
+  // 2. Líneas de expresión / arrugas / firmeza
   if (
     query.includes("arruga") ||
-    query.includes("antiedad") ||
-    query.includes("lineas") ||
-    query.includes("líneas") ||
+    query.includes("linea") ||
+    query.includes("línea") ||
     query.includes("firmeza") ||
+    query.includes("antiedad") ||
+    query.includes("flacidez") ||
     query.includes("madura") ||
-    query.includes("tensor") ||
     query.includes("lift") ||
-    query.includes("rejuvenece")
+    query.includes("tensor")
   ) {
     const products = [
       findById("suero-concentrado-lift"),
       findById("base-liquida-antiedad"),
-      findById("total-block-100"),
     ].filter(Boolean) as Product[];
 
     return {
       reply:
-        "¡Excelente elección! Para rejuvenecer, recuperar firmeza y difuminar líneas de expresión, nuestro Suero Efecto Lift con Bakuchiol es la estrella. Combinado con la base antiedad y protección solar diaria, tendrás un tratamiento completo y visible en pocas semanas: 🌸💫",
+        "Para atenuar líneas de expresión y recuperar la firmeza y elasticidad juvenil del rostro, te recomiendo este tratamiento reafirmante:\n\n• ✨ *Suero Antiarrugas Efecto Lift*: Concentrado potente con Bakuchiol (alternativa natural al retinol) y péptidos tensores de acción visible.\n• 🎨 *Base Líquida Antiedad Elixir*: Tratamiento antiedad con extracto de uva que unifica el tono, tensa y disimula arrugas al instante.\n\n¡Notarás la piel más tersa, luminosa y elástica día a día! 🌸💫",
       suggestedProducts: products,
       followUpChips: [
-        "¿Qué es el Bakuchiol?",
-        "Ver suero hidratante",
-        "Protector solar SPF 100",
+        "💧 Piel seca o deshidratada",
+        "☀️ Protector para piel grasa",
+        "🌸 Perfume dulce o seductor",
       ],
     };
   }
 
-  // 3. Piel seca / deshidratada / tirante / hidratación
+  // 3. Piel seca o deshidratada
   if (
     query.includes("seca") ||
     query.includes("deshidratad") ||
@@ -86,29 +83,27 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
     const products = [
       findById("suero-hidrata-concentrado"),
       findById("mascarilla-facial-reafirmante"),
-      findById("total-block-dermo"),
     ].filter(Boolean) as Product[];
 
     return {
       reply:
-        "Para calmar la tirantez y rellenar la piel deshidratada, necesitas dosis intensas de ácido hialurónico y nutrición. Este suero concentrado y la mascarilla revitalizante te darán ese glow jugoso y fresco que buscas: 💧✨",
+        "Para aliviar la tirantez, reponer agua y devolverle la vitalidad a la piel seca o deshidratada:\n\n• 💧 *Suero Hidratante Concentrado*: Con Complejo de Ácido Hialurónico al 3.5% que hidrata profundamente durante 24 horas y rellena la piel.\n• 🌸 *Mascarilla Facial Reafirmante Hidratante*: Baño de nutrición y efecto revitalizante tensor en solo 15 minutos.\n\nTu cutis recuperará su luminosidad, suavidad y frescura natural al instante. 💧✨",
       suggestedProducts: products,
       followUpChips: [
-        "¿Cómo aplicar el Suero Hidratante?",
-        "Ver protectores para piel sensible",
-        "Rutina de spa en casa",
+        "🛡️ Diferencias Protectores Solares",
+        "🧴 Rutina para arrugas y líneas",
+        "💄 Labiales mate intransferibles",
       ],
     };
   }
 
-  // 4. Bloqueadores / protector solar / sol / spf / manchas solares
+  // 4. Protectores solares (Diferencias explícitas)
   if (
+    query.includes("protector") ||
     query.includes("bloqueador") ||
     query.includes("solar") ||
-    query.includes("sol") ||
-    query.includes("protector") ||
     query.includes("spf") ||
-    query.includes("playa")
+    query.includes("diferencia")
   ) {
     const products = [
       findById("total-block-100"),
@@ -118,17 +113,17 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
 
     return {
       reply:
-        "¡El protector solar es el paso #1 y más importante contra el fotoenvejecimiento y las manchas! En Yanbal contamos con la legendaria línea Total Block: desde la máxima protección SPF 100 hasta fluidos con toque seco antibrillo: ☀️🛡️",
+        "¡Total Block de Yanbal es la línea líder en protección solar dermatológica! Aquí te explico las diferencias clave para que elijas tu ideal:\n\n• ☀️ *Total Block SPF 100*: Máxima protección clínica contra el 100% de los rayos dañinos (UVA, UVB, Luz Azul). Ideal para todo tipo de piel, exposición intensa y prevenir manchas.\n• 🧴 *Total Block Fluido Matificante SPF 50+*: Diseñado especialmente para el rostro con acabado toque seco antibrillo hasta por 12 horas. No deja película blanca ni sensación grasa.\n• 🛡️ *Total Block Dermo-Protección SPF 50+*: Emulsión de alta tolerancia con activos hidratantes y calmantes, perfecta para pieles sensibles o reactivas.\n\n¿Cuál de estos beneficios se ajusta mejor a tu día a día? ☀️🧡",
       suggestedProducts: products,
       followUpChips: [
-        "Diferencia entre SPF 100 y 50+",
-        "¿Cuál es mejor para el rostro?",
-        "Total Block para piel sensible",
+        "☀️ Protector para piel grasa",
+        "💧 Piel seca o deshidratada",
+        "🧴 Rutina para arrugas y líneas",
       ],
     };
   }
 
-  // 5. Perfumes / colonias / fragancias / aroma / seductor / dulce / regalo
+  // 5. Perfumes & fragancias (Orientales, Dulces y Florales)
   if (
     query.includes("perfume") ||
     query.includes("fragancia") ||
@@ -148,24 +143,24 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
 
     return {
       reply:
-        "Nuestras fragancias destacan por su fijación duradera y aceites esenciales de perfumería fina internacional. Si buscas algo seductor y elegante, Temptation es el ícono absoluto; si prefieres notas dulces avainilladas, Dulce Vanidad es ideal: 👑🌺",
+        "En Yanbal contamos con perfumes de alta fijación creados por reconocidos perfumistas internacionales. Según el estilo que buscas:\n\n• 👑 *Temptation Eau de Parfum*: Oriental y seductor con flores de naranja, rosas de Bulgaria y clavo. El ícono absoluto de sensualidad.\n• 🔮 *Dulce Vanidad / Ccori Cristal*: Dulce, avainillado y sofisticado con flores blancas y maderas cálidas.\n• 🌺 *L'Éssence Cologne en Spray*: Frescura floral y revitalizante, perfecta para el uso diario después del baño.\n\n¿Qué tipo de aroma prefieres para hoy? 👑🌸",
       suggestedProducts: products,
       followUpChips: [
-        "Notas del perfume Temptation",
-        "Fragancias frescas de diario",
-        "¿Cuál dura más tiempo?",
+        "🎁 Ideas para regalo especial",
+        "💄 Labiales mate intransferibles",
+        "☀️ Protector para piel grasa",
       ],
     };
   }
 
-  // 6. Labiales / labios / mate / intransferible / color
+  // 6. Labiales (Hydra-Lip Líquido Mate y Barra Ya!)
   if (
     query.includes("labial") ||
     query.includes("labio") ||
     query.includes("mate") ||
     query.includes("intransferible") ||
-    query.includes("rojo") ||
-    query.includes("nude")
+    query.includes("pintalabio") ||
+    query.includes("color")
   ) {
     const products = [
       findById("hydra-lip-liquido-mate"),
@@ -174,54 +169,26 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
 
     return {
       reply:
-        "Los labiales Hydra-Lip Mate de Yanbal son los favoritos porque ofrecen alta cobertura, acabado aterciopelado y no transfieren ni resecan tus labios. También la barra multiuso 'Ya!' es ideal si quieres un toque rápido de color en labios y mejillas: 💄💋",
+        "Para lucir labios irresistibles todo el día con color impecable:\n\n• 💄 *Hydra-Lip Labial Líquido Mate*: Alta cobertura y acabado terciopelo que NO transfiere ni mancha la ropa o mascarillas, manteniendo tus labios suaves.\n• ⚡ *Barra Multiuso 'Ya!' Yanbal*: Formato práctico para deslizar y difuminar en labios y mejillas logrando un look fresco en segundos.\n\n¡Disponibles en tonos nude, rosas y rojos intensos! 💄💋",
       suggestedProducts: products,
       followUpChips: [
-        "¿Qué tonos de labial hay?",
-        "Ver maquillaje de rostro",
-        "Barra multiuso Ya!",
+        "🌸 Perfume dulce o seductor",
+        "🎁 Ideas para regalo especial",
+        "🧴 Rutina para arrugas y líneas",
       ],
     };
   }
 
-  // 7. Maquillaje / base / corrector / ojeras / imperfecciones / polvos / primer
-  if (
-    query.includes("maquillaje") ||
-    query.includes("base") ||
-    query.includes("corrector") ||
-    query.includes("ojeras") ||
-    query.includes("polvos") ||
-    query.includes("primer") ||
-    query.includes("rubor") ||
-    query.includes("cobertura")
-  ) {
-    const products = [
-      findById("base-liquida-antiedad"),
-      findById("corrector-en-barra-full-cover"),
-      findById("polvos-compactos-antiedad"),
-      findById("serum-primer-antiedad"),
-    ].filter(Boolean) as Product[];
-
-    return {
-      reply:
-        "Para lograr un cutis de porcelana que se vea natural y dure intacto muchas horas, prepara tu piel con el Serum Primer, aplica la base antiedad y disimula ojeras con el Corrector Full Cover. ¡Sellas con los polvos y listo!: 🎨✨",
-      suggestedProducts: products,
-      followUpChips: [
-        "Cómo aplicar el corrector en barra",
-        "Base Antiedad con extracto de uva",
-        "Ver polvos compactos",
-      ],
-    };
-  }
-
-  // 8. Regalo / detalle / especial
+  // 7. Regalos (Los 3 productos más populares y elegantes)
   if (
     query.includes("regalo") ||
+    query.includes("obsequio") ||
     query.includes("mama") ||
     query.includes("mamá") ||
     query.includes("amiga") ||
     query.includes("cumpleaños") ||
-    query.includes("aniversario")
+    query.includes("aniversario") ||
+    query.includes("especial")
   ) {
     const products = [
       findById("temptation-eau-de-parfum"),
@@ -231,17 +198,17 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
 
     return {
       reply:
-        "¡Un obsequio de belleza Yanbal nunca falla! Estos son los 3 productos más amados y valorados para regalar en cualquier ocasión especial: 🎁🧡",
+        "¡Un obsequio de belleza Yanbal siempre deja una impresión inolvidable! Estos son los 3 productos más populares y elegantes para regalar:\n\n1. 👑 *Temptation Eau de Parfum*: Fragancia icónica y sofisticada en hermoso frasco de lujo.\n2. ✨ *Suero Antiarrugas Efecto Lift*: El tratamiento antiedad estrella con Bakuchiol que toda mujer ama.\n3. 💄 *Hydra-Lip Labial Líquido Mate*: Color duradero e intransferible que complementa cualquier estilo.\n\n¿Deseas que coordinemos una presentación para regalo? 🎁🧡",
       suggestedProducts: products,
       followUpChips: [
-        "Ver más perfumes",
-        "Kits de cuidado facial",
-        "Consultar envío para regalo",
+        "🌸 Perfume dulce o seductor",
+        "🛡️ Diferencias Protectores Solares",
+        "☀️ Protector para piel grasa",
       ],
     };
   }
 
-  // 9. Búsqueda por coincidencia de texto en catálogo
+  // 8. Búsqueda por texto en catálogo
   const matchingProducts = YANBAL_PRODUCTS.filter((p) => {
     return (
       p.name.toLowerCase().includes(query) ||
@@ -253,17 +220,17 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
 
   if (matchingProducts.length > 0) {
     return {
-      reply: `Encontré estos productos recomendados especialmente para lo que buscas ("${userQuery}"): ✨`,
+      reply: `Encontré estos productos especialmente adecuados para lo que buscas ("${userQuery}"): ✨`,
       suggestedProducts: matchingProducts,
       followUpChips: [
-        "Ver protectores solares",
-        "Ver perfumes",
-        "Ver sueros faciales",
+        "☀️ Protector para piel grasa",
+        "🧴 Rutina para arrugas y líneas",
+        "🌸 Perfume dulce o seductor",
       ],
     };
   }
 
-  // 10. Fallback / Default intelligent guidance
+  // 9. Bienvenida / Guía general
   const defaultTopProducts = [
     findById("total-block-100"),
     findById("temptation-eau-de-parfum"),
@@ -272,14 +239,16 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
 
   return {
     reply:
-      "¡Hola! 🌸 Como tu Consultora de belleza Yanbal, puedo recomendarte el producto ideal según tu tipo de piel, ocasión o necesidad. Aquí tienes nuestros 3 grandes favoritos de la campaña. También puedes elegir una opción rápida o contarme si buscas algo en especial: 🧡",
+      "¡Hola! 🌸 Soy tu Asesora de Belleza Yanbal. Estoy aquí para recomendarte el producto ideal según tu tipo de piel, ocasión o necesidad. Cuéntame qué estás buscando o elige una de las opciones frecuentes aquí abajo: 🧡",
     suggestedProducts: defaultTopProducts,
     followUpChips: [
       "☀️ Protector para piel grasa",
-      "🧴 Rutina para arrugas y firmeza",
-      "🌸 Perfume seductor o dulce",
-      "💄 Labial mate que no manche",
-      "💧 Hidratación para piel seca",
+      "🧴 Rutina para arrugas y líneas",
+      "💧 Piel seca o deshidratada",
+      "🛡️ Diferencias Protectores Solares",
+      "🌸 Perfume dulce o seductor",
+      "💄 Labiales mate intransferibles",
+      "🎁 Ideas para regalo especial",
     ],
   };
 }
