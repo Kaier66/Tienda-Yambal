@@ -25,20 +25,19 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
 
   const initialChips = [
-    "🏺 Sentiva Extracto Divino",
-    "🖤 Mascarilla Détox Carbón",
-    "☀️ Protector para piel grasa",
-    "💧 Piel seca o deshidratada",
-    "🛡️ Diferencias Protectores Solares",
-    "👁️ Pestañas Ultra Definición",
-    "🌸 Perfume dulce o seductor",
+    "👑 Perfumes Mujer (Ccori, Temptation)",
+    "🌊 Perfumes Hombre (Ohm, Arom)",
+    "🍵 Colonias Eau Vitale",
+    "🧴 Desodorantes Effective 48H",
+    "☀️ Total Block SPF 100",
+    "💄 Labiales Ya!",
   ];
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome-1",
       sender: "bot",
-      text: "¡Hola! 🪷 Soy tu Asesora de Belleza Yanbal en Kami - Mi Tienda. Estoy aquí para recomendarte el producto ideal según tu tipo de piel, ocasión o necesidad. ¿En qué te puedo asesorar hoy? 🧡",
+      text: "¡Hola! 🌸 Soy tu Asesora de Belleza Yanbal de @rin99105. Estoy aquí para recomendarte el producto ideal según lo que busques: perfumería fina, bienestar Eau Vitale, desodorantes Effective o Total Block. ¿En qué te puedo asesorar hoy? 🧡",
       followUpChips: initialChips,
       timestamp: "Ahora",
     },
@@ -102,7 +101,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
       {
         id: "welcome-" + Date.now(),
         sender: "bot",
-        text: "¡Chat reiniciado! 🪷 Cuéntame qué producto o necesidad tienes y con gusto te daré las mejores recomendaciones Yanbal.",
+        text: "¡Chat reiniciado! 🌸 Cuéntame qué producto o fragancia estás buscando y con gusto te daré las mejores recomendaciones del catálogo @rin99105.",
         followUpChips: initialChips,
         timestamp: "Ahora",
       },
@@ -116,9 +115,9 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
         {/* Tooltip de bienvenida interactivo */}
         {showCallout && !isOpen && (
           <div className="relative mb-3 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-2xl border-2 border-[#FF5833] text-xs text-gray-800 max-w-xs flex items-center gap-2.5 animate-bounce">
-            <span className="text-xl">🪷</span>
+            <span className="text-xl">🌸</span>
             <span className="font-bold text-gray-900 leading-tight">
-              ¿Dudas con tu piel? Te recomiendo el producto ideal 🧡
+              ¿Dudas con tu perfume o producto? Te ayudo a elegir 🧡
             </span>
             <button
               onClick={(e) => {
@@ -150,13 +149,13 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
             <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border border-white"></span>
           </span>
 
-          <span className="text-2xl filter drop-shadow">🪷</span>
+          <span className="text-2xl filter drop-shadow">🌸</span>
           <div className="hidden sm:flex flex-col text-left leading-none">
             <span className="font-black text-xs tracking-wide">
-              Asesora Kami
+              Asesora Yanbal
             </span>
-            <span className="text-[10px] text-yellow-200 font-medium">
-              Consultora Yanbal
+            <span className="text-[10px] text-yellow-200 font-mono">
+              @rin99105
             </span>
           </div>
 
@@ -174,21 +173,21 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
           <div className="bg-gradient-to-r from-[#FF2B44] via-[#FF5833] to-[#FF8C2A] text-white px-5 py-4 flex items-center justify-between border-b border-orange-300/30 shrink-0 shadow-sm">
             <div className="flex items-center gap-3">
               <div className="relative w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl shadow-inner border border-white/40">
-                <span>🪷</span>
+                <span>🌸</span>
                 <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-black text-sm text-white tracking-tight">
-                    Kami • Asesora Yanbal
+                    Asesora Yanbal • @rin99105
                   </h3>
                   <span className="text-[10px] bg-white text-[#FF2E44] font-black px-1.5 py-0.5 rounded-full">
                     En Vivo
                   </span>
                 </div>
-                <p className="text-[11px] text-yellow-100 flex items-center gap-1">
+                <p className="text-[11px] text-yellow-100 flex items-center gap-1 font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                  <span>En línea • WhatsApp: +51 935 22 11 36</span>
+                  <span>WhatsApp: +51 910 321 417</span>
                 </p>
               </div>
             </div>
@@ -287,10 +286,10 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                                 {isAdded ? "✓ ¡Listo!" : "+ Pedir"}
                               </button>
 
-                              {/* Botón WhatsApp directo con el número oficial */}
+                              {/* Botón WhatsApp directo al 910 321 417 */}
                               <a
-                                href={`https://wa.me/51935221136?text=${encodeURIComponent(
-                                  `¡Hola Kami! La asesora me recomendó el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) 🧡`
+                                href={`https://wa.me/51910321417?text=${encodeURIComponent(
+                                  `¡Hola! La asesora me recomendó el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) del catálogo @rin99105 🧡`
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -326,7 +325,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
             {/* Indicador animado */}
             {isTyping && (
               <div className="flex items-center gap-2.5 text-xs text-gray-700 bg-white border border-orange-200 px-4 py-3 rounded-2xl w-fit shadow-xs animate-pulse">
-                <span className="text-base">🪷</span>
+                <span className="text-base">🌸</span>
                 <span className="font-semibold text-xs text-[#C2410C]">
                   La Asesora está buscando tu recomendación...
                 </span>
@@ -354,7 +353,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                 type="text"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
-                placeholder="Escribe tu consulta (ej. piel grasa, manchas, Sentiva...)"
+                placeholder="Escribe tu consulta (ej. Ccori, Ohm, desodorante, Total Block...)"
                 className="flex-1 bg-orange-50/50 border border-orange-200 rounded-full px-4 py-2.5 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF4500] focus:bg-white"
               />
 
@@ -374,14 +373,14 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
             </form>
 
             <div className="flex items-center justify-between text-[10px] text-gray-400 mt-2 px-2">
-              <span>Kami • Consultora Oficial</span>
+              <span>Yanbal • @rin99105</span>
               <a
-                href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Quiero%20asesor%C3%ADa%20personalizada%20%F0%9F%A7%A1"
+                href="https://wa.me/51910321417?text=%C2%A1Hola!%20Quiero%20asesor%C3%ADa%20personalizada%20%F0%9F%A7%A1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-700 font-bold hover:underline"
               >
-                Hablar con Kami en WhatsApp (+51 935 22 11 36)
+                WhatsApp: +51 910 321 417
               </a>
             </div>
           </div>

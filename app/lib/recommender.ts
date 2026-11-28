@@ -13,238 +13,212 @@ function findById(id: string): Product | undefined {
 export function getProductRecommendation(userQuery: string): RecommendationResult {
   const query = userQuery.toLowerCase().trim();
 
-  // 1. Piel grasa / brillo / acné / poros / detox / puntos negros
+  // 1. Perfumes de Mujer / Fragancias Femeninas
   if (
-    query.includes("grasa") ||
-    query.includes("brillo") ||
-    query.includes("acne") ||
-    query.includes("acné") ||
-    query.includes("poros") ||
-    query.includes("mixta") ||
-    query.includes("antibrillo") ||
-    query.includes("toque seco") ||
-    query.includes("detox") ||
-    query.includes("negros")
+    query.includes("mujer") ||
+    query.includes("femenin") ||
+    query.includes("ccori") ||
+    query.includes("temptation") ||
+    query.includes("osadia") ||
+    query.includes("osadía") ||
+    query.includes("vanidad") ||
+    query.includes("xiss")
   ) {
     const products = [
-      findById("mascarilla-purificante-detox"),
-      findById("total-block-fluido-matificante"),
-      findById("exfoliante-facial-energizante"),
-    ].filter(Boolean) as Product[];
-
-    return {
-      reply:
-        "Para controlar el brillo, limpiar impurezas y reducir poros dilatados, la rutina détox de Yanbal es imbatible:\n\n• 🖤 *Mascarilla Purificante Detox*: Con carbón activo y arcilla blanca, absorbe toxinas y grasa en 15 minutos.\n• 🧴 *Total Block Fluido Matificante SPF 50+*: Acabado toque seco antibrillo que protege y matifica durante 12 horas.\n• ❄️ *Exfoliante Facial Energizante*: Con mentol refrescante que renueva la textura de la piel.\n\n¡Tu piel lucirá mate, suave y purificada todo el día! 🌿✨",
-      suggestedProducts: products,
-      followUpChips: [
-        "🛡️ Diferencias Protectores Solares",
-        "✨ Sentiva Extracto Divino",
-        "💄 Labiales mate intransferibles",
-      ],
-    };
-  }
-
-  // 2. Líneas de expresión / arrugas / firmeza / Extracto Divino / rejuvenecer
-  if (
-    query.includes("arruga") ||
-    query.includes("linea") ||
-    query.includes("línea") ||
-    query.includes("firmeza") ||
-    query.includes("antiedad") ||
-    query.includes("flacidez") ||
-    query.includes("madura") ||
-    query.includes("divino") ||
-    query.includes("sentiva") ||
-    query.includes("lift") ||
-    query.includes("tensor")
-  ) {
-    const products = [
-      findById("sentiva-extracto-divino"),
-      findById("suero-concentrado-lift"),
-      findById("microexfoliante-alisa-lineas"),
-    ].filter(Boolean) as Product[];
-
-    return {
-      reply:
-        "Para revertir los signos de la edad y recuperar firmeza con resultados comprobados:\n\n• 🏺 *Sentiva Extracto Divino Rostro*: La crema antiedad global más avanzada de Yanbal. Con cáliz de uva, actúa contra los 10 signos del envejecimiento.\n• ✨ *Suero Antiarrugas Efecto Lift*: Con Bakuchiol (retinol natural) y péptidos para un efecto tensor visible.\n• 🔬 *Microexfoliante Alisa Líneas*: Con ácido glicólico que realiza un peeling suave para alisar arrugas finas.\n\n¡Un lujo rejuvenecedor diario para tu piel! 🌸💫",
-      suggestedProducts: products,
-      followUpChips: [
-        "💧 Piel seca o deshidratada",
-        "☀️ Protector para piel grasa",
-        "👁️ Pestañas Ultra Definición",
-      ],
-    };
-  }
-
-  // 3. Piel seca o deshidratada / nutrición / resequedad
-  if (
-    query.includes("seca") ||
-    query.includes("deshidratad") ||
-    query.includes("tirante") ||
-    query.includes("hidrat") ||
-    query.includes("resec") ||
-    query.includes("oleo") ||
-    query.includes("óleo") ||
-    query.includes("hialuron") ||
-    query.includes("hialurón")
-  ) {
-    const products = [
-      findById("oleo-reparador-intensivo"),
-      findById("suero-hidrata-concentrado"),
-      findById("mascarilla-facial-reafirmante"),
-    ].filter(Boolean) as Product[];
-
-    return {
-      reply:
-        "Para reponer agua, calmar la tirantez y devolverle el brillo jugoso a tu cutis:\n\n• 💧 *Suero Óleo Reparador Intensivo*: Gotas con 9 aceites naturales antioxidantes que nutren y reparan profundamente.\n• 💦 *Suero Hidratante Concentrado*: Ácido Hialurónico al 3.5% que retiene agua durante 24 horas continuas.\n• 🌸 *Mascarilla Facial Reafirmante Hidratante*: Nutrición en crema rosa y efecto revitalizante en 15 minutos.\n\n¡Tu piel sentirá un alivio fresco y glow radiante al instante! 💧🧡",
-      suggestedProducts: products,
-      followUpChips: [
-        "🛡️ Diferencias Protectores Solares",
-        "🏺 Sentiva Extracto Divino",
-        "💄 Labiales de larga duración",
-      ],
-    };
-  }
-
-  // 4. Protectores solares (Diferencias explícitas)
-  if (
-    query.includes("protector") ||
-    query.includes("bloqueador") ||
-    query.includes("solar") ||
-    query.includes("spf") ||
-    query.includes("diferencia")
-  ) {
-    const products = [
-      findById("total-block-100"),
-      findById("total-block-fluido-matificante"),
-      findById("total-block-dermo"),
-    ].filter(Boolean) as Product[];
-
-    return {
-      reply:
-        "¡Total Block de Yanbal es la línea líder en protección solar dermatológica en el Perú! Aquí sus diferencias principales:\n\n• ☀️ *Total Block SPF 100*: Máxima protección clínica contra el 100% de los rayos (UVA, UVB, Luz Azul). Ideal para cuerpo y rostro en días de sol intenso y prevención de manchas.\n• 🧴 *Total Block Fluido Matificante SPF 50+*: Formulado especialmente para el rostro con acabado mate toque seco 12h. No deja brillo ni efecto blanco.\n• 🛡️ *Total Block Dermo-Protección SPF 50+*: Emulsión hipoalergénica con activos hidratantes para pieles sensibles o delicadas.\n\n¿Cuál va mejor con tu estilo de vida? ☀️🧡",
-      suggestedProducts: products,
-      followUpChips: [
-        "☀️ Protector para piel grasa",
-        "🖤 Mascarilla Détox Carbón",
-        "🏺 Sentiva Extracto Divino",
-      ],
-    };
-  }
-
-  // 5. Pestañas / ojos / máscara / rímel
-  if (
-    query.includes("pestaña") ||
-    query.includes("pestañas") ||
-    query.includes("mascara") ||
-    query.includes("máscara") ||
-    query.includes("rimel") ||
-    query.includes("rímel") ||
-    query.includes("ojos")
-  ) {
-    const products = [
-      findById("mascara-ultra-definicion"),
-      findById("hydra-lip-larga-duracion-barra"),
-    ].filter(Boolean) as Product[];
-
-    return {
-      reply:
-        "Para una mirada de impacto con definición profesional:\n\n• 👁️ *Máscara de Pestañas Ultra Definición*: Alarga, separa y define pestaña por pestaña sin dejar grumos. Resistente al agua y de larga duración.\n• 💄 Combínala con nuestro *Hydra-Lip Barra Larga Duración* para un look sofisticado en minutos.\n\n¡Tus ojos resaltarán al máximo! ✨",
-      suggestedProducts: products,
-      followUpChips: [
-        "💄 Labiales mate intransferibles",
-        "🌸 Perfume dulce o seductor",
-        "🖤 Mascarilla Détox Carbón",
-      ],
-    };
-  }
-
-  // 6. Perfumes & fragancias (Orientales, Dulces y Florales)
-  if (
-    query.includes("perfume") ||
-    query.includes("fragancia") ||
-    query.includes("colonia") ||
-    query.includes("aroma") ||
-    query.includes("oler") ||
-    query.includes("huele") ||
-    query.includes("seductor") ||
-    query.includes("dulce") ||
-    query.includes("floral")
-  ) {
-    const products = [
+      findById("ccori-parfum"),
       findById("temptation-eau-de-parfum"),
-      findById("dulce-vanidad-parfum"),
-      findById("lessence-spray-vitalidad"),
+      findById("osadia-mujer"),
+      findById("dulce-vanidad"),
     ].filter(Boolean) as Product[];
 
     return {
       reply:
-        "En Yanbal contamos con perfumes de alta fijación creados por reconocidos perfumistas internacionales. Según el estilo que buscas:\n\n• 👑 *Temptation Eau de Parfum*: Oriental y seductor con flores de naranja, rosas de Bulgaria y clavo. El ícono absoluto de sensualidad.\n• 🔮 *Dulce Vanidad / Ccori Cristal*: Dulce, avainillado y sofisticado con flores blancas y maderas cálidas.\n• 🌺 *L'Éssence Cologne en Spray*: Frescura floral y revitalizante, perfecta para el uso diario después del baño.\n\n¿Qué tipo de aroma prefieres para hoy? 👑🌸",
+        "¡Nuestras fragancias de mujer son famosas por su fijación premium y notas inolvidables! Aquí tienes las favoritas del catálogo:\n\n• 👑 *Ccori Parfum*: La joya dorada con rosa de Damasco y vainilla.\n• 🌹 *Temptation Eau de Parfum*: El ícono de seducción con flores de naranja y especias.\n• 💖 *Osadía Mujer*: Frutal provocativa con maracuyá y granada.\n• 🔮 *Dulce Vanidad*: Delicada y coqueta con vainilla y flores blancas.\n\n¿Buscas un aroma dulce, floral o seductor? 🌸🧡",
       suggestedProducts: products,
       followUpChips: [
-        "🎁 Ideas para regalo especial",
-        "💄 Labiales mate intransferibles",
-        "☀️ Protector para piel grasa",
+        "🌊 Perfumes Hombre (Ohm, Arom)",
+        "🍵 Colonias Eau Vitale",
+        "💄 Labiales Ya! en barra",
       ],
     };
   }
 
-  // 7. Labiales (Hydra-Lip Barra y Líquido Mate)
+  // 2. Perfumes de Hombre / Fragancias Masculinas
+  if (
+    query.includes("hombre") ||
+    query.includes("varon") ||
+    query.includes("varón") ||
+    query.includes("masculin") ||
+    query.includes("ohm") ||
+    query.includes("arom") ||
+    query.includes("solo") ||
+    query.includes("dendur") ||
+    query.includes("jaque") ||
+    query.includes("xool")
+  ) {
+    const products = [
+      findById("ohm-eau-de-parfum"),
+      findById("arom-absolute"),
+      findById("solo-elixir"),
+      findById("temptation-black"),
+    ].filter(Boolean) as Product[];
+
+    return {
+      reply:
+        "Para hombres con estilo, seguridad y presencia impecable:\n\n• 🌊 *Ohm Eau de Parfum*: El Nº 1 de Yanbal, herbal fresco con lavanda y salvia.\n• 🔷 *Arom Absolute*: Maderoso especiado con cardamomo y cedro rojo.\n• ⚜️ *Solo Elixir*: Sofisticación total con cuero fino y ciruela pasa.\n• 🖤 *Temptation Black*: Seductor nocturno con pimienta negra y maderas ahumadas.\n\n¿Prefieres un aroma fresco para el día a día o intenso para la noche? 💼🔥",
+      suggestedProducts: products,
+      followUpChips: [
+        "👑 Perfumes Mujer (Ccori, Temptation)",
+        "🧴 Desodorantes Effective 48H",
+        "☀️ Total Block SPF 100",
+      ],
+    };
+  }
+
+  // 3. Colonias Eau Vitale & Aromaterapia
+  if (
+    query.includes("vitale") ||
+    query.includes("eau") ||
+    query.includes("te verde") ||
+    query.includes("té verde") ||
+    query.includes("lavanda") ||
+    query.includes("neroli") ||
+    query.includes("estres") ||
+    query.includes("estrés") ||
+    query.includes("dormir") ||
+    query.includes("relajar")
+  ) {
+    const products = [
+      findById("eau-vitale-te-verde"),
+      findById("eau-vitale-lavanda"),
+      findById("eau-vitale-neroli"),
+    ].filter(Boolean) as Product[];
+
+    return {
+      reply:
+        "La línea *Eau Vitale* combina aceites esenciales 100% naturales con aromaterapia para tu bienestar diario:\n\n• 🍵 *Té Verde*: Efecto antiestrés que renueva y despeja la mente.\n• 🪻 *Lavanda*: Relaja el cuerpo e induce al descanso profundo.\n• 🍊 *Neroli*: Aporta optimismo, energía positiva y vitalidad.\n\n¡Un rocío refrescante para tu mente y cuerpo! 🌿✨",
+      suggestedProducts: products,
+      followUpChips: [
+        "🫐 Mix & Chic Berry Tonic",
+        "🧴 Desodorantes Effective 48H",
+        "👑 Perfumes Mujer",
+      ],
+    };
+  }
+
+  // 4. Desodorantes Effective (Original, Aclarante, Gaïa)
+  if (
+    query.includes("desodorante") ||
+    query.includes("effective") ||
+    query.includes("aclarante") ||
+    query.includes("axila") ||
+    query.includes("axilas") ||
+    query.includes("sudor") ||
+    query.includes("antitranspirante") ||
+    query.includes("gaia") ||
+    query.includes("gaïa")
+  ) {
+    const products = [
+      findById("effective-aclarante-rollon"),
+      findById("effective-original-rollon"),
+      findById("effective-aclarante-aerosol"),
+      findById("desodorante-gaia"),
+    ].filter(Boolean) as Product[];
+
+    return {
+      reply:
+        "Los desodorantes *Effective* de Yanbal ofrecen 48 horas de máxima protección sin irritar (0% alcohol):\n\n• 🌸 *Effective Aclarante Roll-On*: Aclara y unifica el tono de las axilas con perlas iluminadoras.\n• 🧴 *Effective Original Roll-On*: El clásico infaltable contra el sudor y mal olor.\n• 💨 *Effective Aclarante Aerosol*: Secado ultra rápido con acabado invisible toque seco.\n• 💐 *Desodorante Gaïa*: Con el delicado aroma del perfume Gaïa.\n\n¿Prefieres formato roll-on o aerosol? 🧴✨",
+      suggestedProducts: products,
+      followUpChips: [
+        "☀️ Total Block SPF 100",
+        "🍵 Colonias Eau Vitale",
+        "💄 Labiales Ya!",
+      ],
+    };
+  }
+
+  // 5. Total Block SPF 100 / Protección Solar
+  if (
+    query.includes("total block") ||
+    query.includes("bloqueador") ||
+    query.includes("protector") ||
+    query.includes("solar") ||
+    query.includes("sol") ||
+    query.includes("spf") ||
+    query.includes("playa")
+  ) {
+    const products = [
+      findById("total-block-spf-100-gold"),
+      findById("ccori-locion-corporal"),
+    ].filter(Boolean) as Product[];
+
+    return {
+      reply:
+        "☀️ *Total Block SPF 100* es el protector solar dermatológico Nº 1 del Perú:\n\n• Bloquea el 100% de los rayos dañinos (UVA, UVB, Luz Azul y radicales libres).\n• Textura de rápida absorción resistente al agua y sudor.\n• Previene manchas solares y envejecimiento prematuro.\n\n¡Imprescindible para el cuidado diario de toda la familia! ☀️🛡️",
+      suggestedProducts: products,
+      followUpChips: [
+        "🧴 Desodorantes Effective 48H",
+        "👑 Perfumes Mujer (Ccori, Temptation)",
+        "💄 Labiales Ya!",
+      ],
+    };
+  }
+
+  // 6. Labiales Ya! Crayón Larga Duración
   if (
     query.includes("labial") ||
-    query.includes("labio") ||
-    query.includes("mate") ||
-    query.includes("intransferible") ||
-    query.includes("pintalabio") ||
-    query.includes("color")
+    query.includes("labios") ||
+    query.includes("crayón") ||
+    query.includes("crayon") ||
+    query.includes("ya") ||
+    query.includes("vino") ||
+    query.includes("cereza") ||
+    query.includes("caramelo")
   ) {
     const products = [
-      findById("hydra-lip-larga-duracion-barra"),
-      findById("hydra-lip-liquido-mate"),
+      findById("ya-crayon-labial-mate"),
+      findById("mix-and-chic-berry-tonic"),
     ].filter(Boolean) as Product[];
 
     return {
       reply:
-        "Para lucir labios irresistibles con color impecable:\n\n• 💄 *Hydra-Lip Labial Larga Duración en Barra*: Textura cremosa ultra cómoda que hidrata y mantiene el color vivo por horas.\n• 💋 *Hydra-Lip Labial Líquido Mate*: Alta cobertura aterciopelada que NO transfiere ni mancha la ropa o mascarillas.\n\n¡Disponibles en tonos nude, rosas y rojos intensos! 💄💋",
+        "💄 *Ya! Crayón Labial Larga Duración* de Yanbal:\n\n• Práctico formato retráctil para delinear y rellenar con precisión.\n• Tonos en tendencia: *Vino Profundo*, *Cereza*, *Caramelo* y *Vino*.\n• Fórmula cremosa no reseca y se mantiene intacta por horas.\n\n¿Qué tono te gustaría para tu próximo look? 💋💄",
       suggestedProducts: products,
       followUpChips: [
-        "👁️ Pestañas Ultra Definición",
-        "🌸 Perfume dulce o seductor",
-        "🎁 Ideas para regalo especial",
+        "👑 Perfumes Mujer (Ccori, Temptation)",
+        "🫐 Mix & Chic Berry Tonic",
+        "🧴 Desodorantes Effective",
       ],
     };
   }
 
-  // 8. Regalos (Los 3 productos más populares y elegantes)
+  // 7. Mix & Chic / Body Splash
   if (
-    query.includes("regalo") ||
-    query.includes("obsequio") ||
-    query.includes("mama") ||
-    query.includes("mamá") ||
-    query.includes("amiga") ||
-    query.includes("cumpleaños") ||
-    query.includes("aniversario") ||
-    query.includes("especial")
+    query.includes("splash") ||
+    query.includes("mix") ||
+    query.includes("chic") ||
+    query.includes("berry") ||
+    query.includes("tonic") ||
+    query.includes("frutal")
   ) {
     const products = [
-      findById("sentiva-extracto-divino"),
-      findById("temptation-eau-de-parfum"),
-      findById("hydra-lip-larga-duracion-barra"),
+      findById("mix-and-chic-berry-tonic"),
+      findById("eau-vitale-te-verde"),
     ].filter(Boolean) as Product[];
 
     return {
       reply:
-        "¡Un obsequio de belleza Yanbal de Kami - Mi Tienda siempre encanta! Estos son los 3 productos más populares y elegantes para regalar:\n\n1. 🏺 *Sentiva Extracto Divino*: El regalo de lujo antiedad más cotizado.\n2. 👑 *Temptation Eau de Parfum*: Fragancia icónica y sofisticada.\n3. 💄 *Hydra-Lip Larga Duración*: Color elegante que le queda bien a todas.\n\n¿Deseas que coordinemos una presentación para regalo? 🎁🧡",
+        "🫐 *Mix & Chic Berry Tonic Body Splash*:\n\n• Deliciosa explosión de arándanos, frambuesas y moras.\n• Aroma fresco, juvenil y alegre para rociar en todo el cuerpo tras la ducha.\n• ¡Sensación de frescura frutal todo el día! 💖",
       suggestedProducts: products,
       followUpChips: [
-        "🌸 Perfume dulce o seductor",
-        "🛡️ Diferencias Protectores Solares",
-        "☀️ Protector para piel grasa",
+        "🍵 Colonias Eau Vitale",
+        "💄 Labiales Ya!",
+        "👑 Perfumes Mujer",
       ],
     };
   }
 
-  // 9. Búsqueda por texto en catálogo
+  // 8. Búsqueda por texto en catálogo
   const matchingProducts = YANBAL_PRODUCTS.filter((p) => {
     return (
       p.name.toLowerCase().includes(query) ||
@@ -256,35 +230,34 @@ export function getProductRecommendation(userQuery: string): RecommendationResul
 
   if (matchingProducts.length > 0) {
     return {
-      reply: `Encontré estos productos especialmente adecuados para lo que buscas ("${userQuery}"): ✨`,
+      reply: `Encontré estos productos especialmente recomendados en nuestro catálogo @rin99105 ("${userQuery}"): ✨`,
       suggestedProducts: matchingProducts,
       followUpChips: [
-        "☀️ Protector para piel grasa",
-        "🏺 Sentiva Extracto Divino",
-        "🌸 Perfume dulce o seductor",
+        "👑 Perfumes Mujer",
+        "🌊 Perfumes Hombre",
+        "🧴 Desodorantes Effective",
       ],
     };
   }
 
-  // 10. Bienvenida / Guía general
+  // 9. Bienvenida general
   const defaultTopProducts = [
-    findById("sentiva-extracto-divino"),
-    findById("total-block-100"),
-    findById("temptation-eau-de-parfum"),
+    findById("ccori-parfum"),
+    findById("ohm-eau-de-parfum"),
+    findById("total-block-spf-100-gold"),
   ].filter(Boolean) as Product[];
 
   return {
     reply:
-      "¡Hola! 🪷 Soy tu Asesora de Belleza Yanbal en Kami - Mi Tienda. Estoy aquí para recomendarte el producto ideal según tu tipo de piel, ocasión o necesidad. Cuéntame qué estás buscando o elige una de las opciones rápidas aquí abajo: 🧡",
+      "¡Hola! 🌸 Soy tu Asesora de Belleza Yanbal de @rin99105. Estoy aquí para recomendarte el producto ideal según lo que busques: perfumería fina, bienestar Eau Vitale, desodorantes Effective o Total Block. ¿En qué te puedo ayudar hoy? 🧡",
     suggestedProducts: defaultTopProducts,
     followUpChips: [
-      "🏺 Sentiva Extracto Divino",
-      "🖤 Mascarilla Détox Carbón",
-      "☀️ Protector para piel grasa",
-      "💧 Piel seca o deshidratada",
-      "🛡️ Diferencias Protectores Solares",
-      "👁️ Pestañas Ultra Definición",
-      "🌸 Perfume dulce o seductor",
+      "👑 Perfumes Mujer (Ccori, Temptation)",
+      "🌊 Perfumes Hombre (Ohm, Arom)",
+      "🍵 Colonias Eau Vitale",
+      "🧴 Desodorantes Effective 48H",
+      "☀️ Total Block SPF 100",
+      "💄 Labiales Ya!",
     ],
   };
 }

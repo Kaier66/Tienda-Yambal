@@ -13,25 +13,25 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FFD1DC] to-[#FFCCD7] border-2 border-[#FF5833] flex flex-col items-center justify-center text-xs">
-                <span>🪷</span>
+                <span>📸</span>
               </div>
               <div>
-                <h3 className="text-xl font-black text-white tracking-wide">
-                  Kami • Mi Tienda
+                <h3 className="text-xl font-black text-white tracking-wide font-mono">
+                  @rin99105
                 </h3>
                 <p className="text-xs text-[#FF5833] font-bold">
-                  Productos Oficiales Yanbal
+                  Catálogo Oficial Yanbal
                 </p>
               </div>
             </div>
 
             <p className="text-xs text-gray-400 leading-relaxed">
-              Atención personalizada y asesoría de belleza directa. Productos 100% originales con garantía Yanbal. Envíos seguros a todo el Perú.
+              Atención personalizada y asesoría de belleza directa. Productos 100% originales con garantía Yanbal: perfumes, colonias Eau Vitale, desodorantes Effective y Total Block. Envíos seguros a todo el Perú.
             </p>
 
             <div className="pt-1">
               <p className="text-xs font-bold text-yellow-300">
-                *Si deseas ser consultor(a), escríbenos. A todo el Perú.
+                *Si deseas ser consultor(a), escríbenos al +51 910 321 417. A todo el Perú.
               </p>
             </div>
           </div>
@@ -39,27 +39,27 @@ export default function Footer() {
           {/* Quick Links */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-widest text-[#FF5833]">
-              Categorías Destacadas
+              Categorías
             </h4>
             <ul className="space-y-2 text-xs text-gray-300">
               <li>
                 <a href="#productos" className="hover:text-orange-400 transition">
-                  Sentiva Extracto Divino
+                  Perfumes Mujer (Ccori, Temptation, Osadía)
                 </a>
               </li>
               <li>
                 <a href="#productos" className="hover:text-orange-400 transition">
-                  Mascarillas Détox & Exfoliantes
+                  Perfumes Hombre (Ohm, Arom, Solo Elixir)
                 </a>
               </li>
               <li>
                 <a href="#productos" className="hover:text-orange-400 transition">
-                  Protectores Solares Total Block
+                  Eau Vitale & Body Splash Mix & Chic
                 </a>
               </li>
               <li>
                 <a href="#productos" className="hover:text-orange-400 transition">
-                  Labiales Hydra-Lip Larga Duración
+                  Desodorantes Effective & Total Block
                 </a>
               </li>
             </ul>
@@ -74,23 +74,23 @@ export default function Footer() {
               <li className="flex items-center gap-2">
                 <span className="text-emerald-400">📱</span>
                 <a
-                  href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Deseo%20hacer%20un%20pedido%20de%20Yanbal%20%F0%9F%A7%A1"
+                  href="https://wa.me/51910321417?text=%C2%A1Hola!%20Deseo%20hacer%20un%20pedido%20de%20Yanbal%20%F0%9F%A7%A1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-white hover:text-emerald-400 transition"
                 >
-                  WhatsApp: +51 935 22 11 36
+                  WhatsApp: +51 910 321 417
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-pink-400">📸</span>
                 <a
-                  href="https://instagram.com/mitienditakami"
+                  href="https://instagram.com/rin99105"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-white hover:text-pink-400 transition"
+                  className="font-bold text-white hover:text-pink-400 transition font-mono"
                 >
-                  Instagram: @mitienditakami
+                  Instagram: @rin99105
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -118,7 +118,7 @@ export default function Footer() {
             </div>
             <div className="pt-2">
               <a
-                href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Quiero%20hacer%20una%20consulta%20%F0%9F%A7%A1"
+                href="https://wa.me/51910321417?text=%C2%A1Hola!%20Quiero%20hacer%20una%20consulta%20%F0%9F%A7%A1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-xl text-xs font-bold transition shadow"
@@ -133,7 +133,7 @@ export default function Footer() {
         {/* Bottom copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-gray-500 gap-4">
           <p>
-            © 2026 Kami - Mi Tienda • Consultora Independiente Yanbal (@mitienditakami). Todos los derechos reservados.
+            © 2026 @rin99105 • Consultora Yanbal. Todos los derechos reservados.
           </p>
           <p className="text-gray-400">
             Yanbal es una marca registrada de Yanbal International.

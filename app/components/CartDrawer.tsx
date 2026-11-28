@@ -37,7 +37,7 @@ export default function CartDrawer({
   const totalItemsCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   const generateWhatsAppUrl = () => {
-    let message = "¡Hola Kami! Quisiera realizar el siguiente pedido de Yanbal 🧡:\n\n";
+    let message = "¡Hola! Quisiera realizar el siguiente pedido de Yanbal del catálogo @rin99105 🧡:\n\n";
 
     items.forEach((item) => {
       message += `• ${item.quantity}x ${item.product.name} (S/ ${(
@@ -56,7 +56,7 @@ export default function CartDrawer({
 
     message += "\n\n¿Me podrías confirmar disponibilidad y entrega a domicilio? ¡Muchas gracias!";
 
-    return `https://wa.me/51935221136?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/51910321417?text=${encodeURIComponent(message)}`;
   };
 
   return (

@@ -37,13 +37,13 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
         <span className="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#FF4500] bg-orange-100/80 px-4 py-1.5 rounded-full border border-orange-200">
-          ✨ Catálogo Kami - Mi Tienda
+          ✨ Catálogo @rin99105 • Yanbal Oficial
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1A1A1A] tracking-tight">
           Productos Destacados Yanbal
         </h2>
         <p className="text-sm sm:text-base text-gray-600">
-          Selecciona tus productos favoritos y agrégalos a tu lista. Al finalizar podrás enviarnos todo tu pedido en un solo mensaje a WhatsApp (+51 935 22 11 36).
+          Selecciona tus productos favoritos y agrégalos a tu lista. Al finalizar podrás enviarnos todo tu pedido en un solo mensaje a WhatsApp (+51 910 321 417).
         </p>
       </div>
 
@@ -227,8 +227,8 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
 
                     {/* Direct WhatsApp single item with exact phone */}
                     <a
-                      href={`https://wa.me/51935221136?text=${encodeURIComponent(
-                        `¡Hola Kami! Quiero pedir el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) 🧡`
+                      href={`https://wa.me/51910321417?text=${encodeURIComponent(
+                        `¡Hola! Quiero pedir el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) de tu catálogo @rin99105 🧡`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

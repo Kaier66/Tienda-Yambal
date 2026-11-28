@@ -14,7 +14,7 @@ export default function HowToOrder() {
       number: "02",
       icon: "💬",
       title: "Envía tu Lista por WhatsApp",
-      desc: "Con un solo clic te conectas directamente con Kami (+51 935 22 11 36). Te confirmamos precios de campaña, tonos y stock.",
+      desc: "Con un solo clic te conectas directamente con nosotros (+51 910 321 417). Te confirmamos precios de campaña, tonos y stock.",
     },
     {
       number: "03",
@@ -88,7 +88,7 @@ export default function HowToOrder() {
           </div>
 
           <a
-            href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Quiero%20informaci%C3%B3n%20para%20ser%20consultor(a)%20Yanbal%20%F0%9F%A7%A1"
+            href="https://wa.me/51910321417?text=%C2%A1Hola!%20Quiero%20informaci%C3%B3n%20para%20ser%20consultor(a)%20Yanbal%20con%20rin99105%20%F0%9F%A7%A1"
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 bg-white hover:bg-yellow-100 text-[#FF2E44] font-black text-sm px-7 py-4 rounded-2xl transition hover:scale-105 shadow-lg flex items-center gap-2 cursor-pointer"

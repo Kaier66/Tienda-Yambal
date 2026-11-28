@@ -15,22 +15,22 @@ export default function Navbar({ cartCount, onOpenCart, onOpenPoster }: NavbarPr
       <div className="bg-gradient-to-r from-[#FF2B44] via-[#FF5833] to-[#FF8C2A] text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold tracking-wide flex items-center justify-center gap-2 shadow-inner">
         <span className="inline-block w-2 h-2 rounded-full bg-yellow-300 animate-ping"></span>
         <span>
-          🎁 <strong>¡HAZ TU PEDIDO YA!</strong> Envíos a todo el Perú • WhatsApp: <strong>+51 935 22 11 36</strong> • @mitienditakami 🧡
+          🎁 <strong>¡HAZ TU PEDIDO YA!</strong> Envíos a todo el Perú • WhatsApp: <strong>+51 910 321 417</strong> • @rin99105 🧡
         </span>
       </div>
 
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand / Logo (Kami - Mi Tienda & Yanbal) */}
+        {/* Brand / Logo (rin99105 & Yanbal) */}
         <div className="flex items-center gap-3">
           <a href="#" className="flex items-center gap-3 group">
-            {/* Round Kami Logo Badge */}
+            {/* Round Logo Badge */}
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FFD1DC] to-[#FFCCD7] border-2 border-[#FF5833] flex flex-col items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-              <span className="text-sm leading-none">🪷</span>
-              <span className="text-[10px] font-black text-[#6B21A8] font-serif leading-none mt-0.5">
-                Kami
+              <span className="text-sm leading-none">✨</span>
+              <span className="text-[10px] font-black text-[#6B21A8] font-mono leading-none mt-0.5">
+                rin
               </span>
-              <span className="text-[7px] text-gray-700 font-medium leading-none">
-                Mi Tienda
+              <span className="text-[7px] text-gray-700 font-bold leading-none">
+                99105
               </span>
             </div>
 
@@ -39,7 +39,7 @@ export default function Navbar({ cartCount, onOpenCart, onOpenPoster }: NavbarPr
                 YANBAL
               </span>
               <span className="text-[11px] text-[#FF5833] font-bold tracking-tight mt-0.5">
-                🧡 Productos Oficiales
+                🧡 @rin99105 • Catálogo Oficial
               </span>
             </div>
           </a>
@@ -57,16 +57,16 @@ export default function Navbar({ cartCount, onOpenCart, onOpenPoster }: NavbarPr
             onClick={onOpenPoster}
             className="hover:text-[#FF4500] transition-colors py-1 flex items-center gap-1 cursor-pointer"
           >
-            <span>Ver Afiche</span>
+            <span>Ver Catálogo</span>
             <span className="bg-[#FF4500] text-white text-[10px] px-2 py-0.5 rounded-full font-black animate-pulse">
-              Nuevo
+              Fotos
             </span>
           </button>
           <a href="#como-pedir" className="hover:text-[#FF4500] transition-colors py-1">
             ¿Cómo Pedir?
           </a>
           <a
-            href="https://wa.me/51935221136?text=%C2%A1Hola!%20Deseo%20informaci%C3%B3n%20para%20ser%20consultor(a)%20Yanbal%20con%20Kami%20%F0%9F%A7%A1"
+            href="https://wa.me/51910321417?text=%C2%A1Hola!%20Deseo%20informaci%C3%B3n%20para%20ser%20consultor(a)%20Yanbal%20con%20rin99105%20%F0%9F%A7%A1"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#FF5833] hover:text-[#FF2B44] transition-colors py-1 font-extrabold flex items-center gap-1"
@@ -78,21 +78,21 @@ export default function Navbar({ cartCount, onOpenCart, onOpenPoster }: NavbarPr
 
         {/* Action Buttons */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Instagram Button */}
+          {/* Instagram Button @rin99105 */}
           <a
-            href="https://instagram.com/mitienditakami"
+            href="https://instagram.com/rin99105"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white px-3 py-2 rounded-full text-xs font-bold shadow-xs transition-transform hover:scale-105"
-            title="Síguenos en Instagram @mitienditakami"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-xs transition-transform hover:scale-105"
+            title="Síguenos en Instagram @rin99105"
           >
             <span>📸</span>
-            <span>@mitienditakami</span>
+            <span>@rin99105</span>
           </a>
 
-          {/* WhatsApp Direct Call */}
+          {/* WhatsApp Direct Call to 910321417 */}
           <a
-            href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Vi%20tu%20tienda%20y%20quiero%20hacer%20un%20pedido%20de%20Yanbal%20%F0%9F%A7%A1"
+            href="https://wa.me/51910321417?text=%C2%A1Hola!%20Vi%20tu%20cat%C3%A1logo%20de%20Instagram%20rin99105%20y%20quiero%20hacer%20un%20pedido%20de%20Yanbal%20%F0%9F%A7%A1"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold shadow-sm transition-transform hover:scale-105"

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kami - Mi Tienda | Productos Yanbal",
-  description: "¡Haz tu pedido ya! Productos Yanbal 100% originales con Kami - Mi Tienda. Contacto: +51 935 22 11 36. Envíos a todo el Perú.",
+  title: "@rin99105 | Catálogo Oficial de Productos Yanbal",
+  description: "Catálogo de productos Yanbal en Instagram @rin99105. Perfumería fina, colonias Eau Vitale, desodorantes Effective y Total Block. WhatsApp pedidos: +51 910 321 417. Envíos a todo el Perú.",
 };
 
 export default function RootLayout({
