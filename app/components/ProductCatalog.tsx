@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Image from "next/image";
 import { Product, YANBAL_PRODUCTS, CATEGORIES } from "../data/products";
 
 interface ProductCatalogProps {
   onAddToCart: (product: Product) => void;
+  onOpenPerfumesPoster?: () => void;
 }
 
-export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
+export default function ProductCatalog({ onAddToCart, onOpenPerfumesPoster }: ProductCatalogProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [addedId, setAddedId] = useState<string | null>(null);
@@ -35,20 +37,82 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
   return (
     <section id="productos" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+      <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
         <span className="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#FF4500] bg-orange-100/80 px-4 py-1.5 rounded-full border border-orange-200">
-          ✨ Catálogo @rin99105 • Yanbal Oficial
+          ✨ Catálogo Oficial • @rin99105
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1A1A1A] tracking-tight">
-          Productos Destacados Yanbal
+          Catálogo de Productos Yanbal
         </h2>
         <p className="text-sm sm:text-base text-gray-600">
-          Selecciona tus productos favoritos y agrégalos a tu lista. Al finalizar podrás enviarnos todo tu pedido en un solo mensaje a WhatsApp (+51 910 321 417).
+          Explora los 9 perfumes icónicos de nuestra colección oficial y tus productos favoritos. Agrégalos al carrito o pídelos directo por WhatsApp al <strong>+51 910 321 417</strong>.
         </p>
       </div>
 
+      {/* Featured Banner: The SECOND IMAGE (9 Perfumes Showcase) */}
+      <div className="mb-12 bg-gradient-to-r from-[#FF2B44] via-[#FF5833] to-[#FF8C2A] rounded-3xl p-6 sm:p-8 text-white shadow-xl border-2 border-orange-200/50 relative overflow-hidden">
+        {/* Glow */}
+        <div className="absolute top-0 right-0 w-80 h-80 bg-yellow-300/20 rounded-full blur-2xl pointer-events-none" />
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
+          
+          {/* Left Text */}
+          <div className="md:col-span-7 space-y-3 text-center md:text-left">
+            <span className="bg-white text-[#FF2E44] text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider inline-block shadow-xs">
+              📸 FOTO DE CATÁLOGO OFICIAL
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              Los 9 Perfumes Más Vendidos de Yanbal
+            </h3>
+            <p className="text-xs sm:text-sm text-yellow-100/90 leading-relaxed max-w-lg">
+              De la segunda foto de catálogo: <strong>Osadía</strong>, <strong>Xiss</strong>, <strong>Dulce Vanidad</strong>, <strong>Solo Elixir</strong>, <strong>Ohm</strong>, <strong>Xool</strong>, <strong>Temptation Black</strong>, <strong>Dendur</strong> y <strong>Jaque</strong>. Encuéntralos aquí abajo listos para ordenar.
+            </p>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+              <a
+                href="#productos-grid"
+                className="bg-white hover:bg-yellow-100 text-gray-900 font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow transition hover:scale-105"
+              >
+                Ver los 9 Perfumes en la Lista 👇
+              </a>
+              {onOpenPerfumesPoster && (
+                <button
+                  onClick={onOpenPerfumesPoster}
+                  className="bg-black/30 hover:bg-black/40 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/30 transition cursor-pointer"
+                >
+                  Ampliar Foto 🔍
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Right Image (The Second Image) */}
+          <div className="md:col-span-5 flex justify-center">
+            <div
+              onClick={onOpenPerfumesPoster}
+              className="relative w-48 sm:w-56 aspect-[576/1024] rounded-2xl overflow-hidden border-4 border-white shadow-2xl bg-pink-100 hover:scale-105 transition-transform duration-300 cursor-pointer group"
+              title="Click para ampliar imagen de perfumes"
+            >
+              <Image
+                src="/catalogo-perfumes.jpg"
+                alt="Catálogo Oficial de 9 Perfumes Yanbal"
+                fill
+                sizes="300px"
+                className="object-cover object-center"
+                priority
+              />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors flex items-end p-2">
+                <span className="text-[10px] bg-black/75 text-white font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
+                  Foto Oficial 🔍
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-10">
+      <div id="productos-grid" className="flex flex-col md:flex-row gap-4 items-center justify-between mb-10 pt-2">
         {/* Categories scrollable */}
         <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
           {CATEGORIES.map((cat) => {
@@ -75,7 +139,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Buscar producto..."
+            placeholder="Buscar por nombre (ej. Ohm, Osadía, Jaque)..."
             className="w-full bg-white border border-orange-200 rounded-full pl-10 pr-4 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF4500] shadow-xs"
           />
           <svg
@@ -137,12 +201,18 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
             return (
               <div
                 key={product.id}
-                className="group bg-white hover:bg-white rounded-3xl p-5 border border-orange-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 relative"
+                className={`group bg-white hover:bg-white rounded-3xl p-5 border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 relative ${
+                  product.featuredInCatalog ? "border-orange-300 ring-1 ring-orange-200/60" : "border-orange-200/80"
+                }`}
               >
                 {/* Badges */}
                 <div className="flex items-center justify-between gap-1 mb-3">
-                  {product.badge ? (
-                    <span className="text-[11px] font-black uppercase tracking-wider bg-gradient-to-r from-[#FF2B44] to-[#FF5833] text-white px-2.5 py-1 rounded-full shadow-xs">
+                  {product.featuredInCatalog ? (
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-[#FF2B44] to-[#FF8C2A] text-white px-2.5 py-1 rounded-full shadow-2xs">
+                      ⭐ En Catálogo
+                    </span>
+                  ) : product.badge ? (
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-gray-900 text-white px-2.5 py-1 rounded-full shadow-2xs">
                       {product.badge}
                     </span>
                   ) : (
@@ -159,12 +229,12 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                 </div>
 
                 {/* Product Icon & Visual Display */}
-                <div className="w-full aspect-square rounded-2xl bg-gradient-to-b from-orange-50 via-amber-50 to-orange-100/60 flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300 p-4 mb-4 border border-orange-100">
+                <div className="w-full aspect-square rounded-2xl bg-gradient-to-b from-orange-50 via-pink-50 to-orange-100/60 flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300 p-4 mb-4 border border-orange-100">
                   <span className="text-6xl drop-shadow-md select-none group-hover:rotate-6 transition-transform">
                     {product.imageEmoji}
                   </span>
                   <span className="mt-3 text-[10px] uppercase font-black tracking-widest text-[#EA580C] bg-white/90 px-3 py-0.5 rounded-full shadow-2xs border border-orange-200">
-                    Kami • Yanbal
+                    Yanbal Oficial
                   </span>
                 </div>
 
@@ -173,7 +243,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                   <div className="flex items-center gap-1 text-xs text-amber-500 font-bold">
                     <span>★</span>
                     <span className="text-gray-700">{product.rating.toFixed(1)}</span>
-                    <span className="text-gray-400 font-normal text-[11px]">(100% Original)</span>
+                    <span className="text-gray-400 font-normal text-[11px]">(Garantía Yanbal)</span>
                   </div>
 
                   <h3 className="text-base font-bold text-gray-900 group-hover:text-[#FF4500] transition-colors leading-tight">
@@ -225,10 +295,10 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                       )}
                     </button>
 
-                    {/* Direct WhatsApp single item with exact phone */}
+                    {/* Direct WhatsApp single item */}
                     <a
                       href={`https://wa.me/51910321417?text=${encodeURIComponent(
-                        `¡Hola! Quiero pedir el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) de tu catálogo @rin99105 🧡`
+                        `¡Hola! Quiero pedir el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) del catálogo @rin99105 🧡`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 
 interface HeroProps {
@@ -9,8 +9,6 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
-  const [activeBanner, setActiveBanner] = useState<"catalogo" | "perfumes">("catalogo");
-
   return (
     <section id="hero" className="relative overflow-hidden bg-gradient-to-br from-[#FF263E] via-[#FF5430] to-[#FF8724] text-white pt-8 pb-16 sm:pb-24 lg:py-20 shadow-xl">
       {/* Background Decorative Elements */}
@@ -33,7 +31,7 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
                 @rin99105
               </span>
               <span className="block text-[10px] text-yellow-200 font-medium">
-                Catálogo Yanbal en Instagram
+                Catálogo Yanbal Oficial en Instagram
               </span>
             </div>
           </div>
@@ -49,7 +47,7 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
           {/* Left Column: Headline, Branding & Contact Info */}
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 order-1">
             
-            {/* Main Brand Titles matching flyer */}
+            {/* Main Brand Titles matching flyer: "Productos" + "🧡 YANBAL 🧡" */}
             <div className="space-y-1">
               <div className="flex items-center justify-center lg:justify-start gap-2">
                 <span className="text-4xl sm:text-5xl md:text-6xl font-serif italic text-white drop-shadow-md tracking-wide" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>
@@ -72,7 +70,8 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
 
             {/* Description */}
             <p className="text-base sm:text-lg text-white/95 max-w-xl font-medium leading-relaxed drop-shadow-xs">
-              Descubre tus fragancias favoritas: <strong>Ccori</strong>, <strong>Temptation</strong>, <strong>Ohm</strong>, <strong>Arom Absolute</strong>, la frescura de <strong>Eau Vitale</strong>, desodorantes <strong>Effective</strong> 48h, <strong>Total Block SPF 100</strong> y labiales <strong>Ya!</strong>.
+              Descubre lo mejor de Yanbal: tratamientos antiedad <strong>Sentiva</strong>, 
+              mascarillas détox, protectores solares <strong>Total Block SPF 100</strong>, labiales <strong>Ya!</strong> y la más exclusiva perfumería fina.
             </p>
 
             {/* Contact Box (WhatsApp 910321417 & Instagram @rin99105) */}
@@ -102,7 +101,7 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
                   </div>
                   <div className="text-left">
                     <p className="text-[11px] text-gray-300 font-medium">WhatsApp Pedidos</p>
-                    <p className="text-base font-black tracking-wide text-white">
+                    <p className="text-base font-black tracking-wide text-white font-mono">
                       +51 910 321 417
                     </p>
                   </div>
@@ -154,7 +153,7 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
                 href="#productos"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-yellow-100 text-[#1A1A1A] px-6 py-4 rounded-2xl text-base font-bold shadow-xl transition-all hover:scale-105 cursor-pointer"
               >
-                <span>Ver Productos</span>
+                <span>Ver Catálogo</span>
                 <span className="text-base">🛍️</span>
               </a>
             </div>
@@ -166,55 +165,31 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
 
           </div>
 
-          {/* Right Column: Visual Showcase of the 2 Real Catalog Images */}
+          {/* Right Column: Visual Showcase of the FIRST IMAGE (Hero Banner) */}
           <div className="lg:col-span-6 flex flex-col items-center justify-center order-2">
             <div className="relative group w-full max-w-lg lg:max-w-none">
               
-              {/* Image selector tabs */}
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <button
-                  onClick={() => setActiveBanner("catalogo")}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                    activeBanner === "catalogo"
-                      ? "bg-white text-gray-900 shadow-md scale-105"
-                      : "bg-black/30 text-white/80 hover:bg-black/40"
-                  }`}
-                >
-                  🧴 Catálogo Productos
-                </button>
-                <button
-                  onClick={() => setActiveBanner("perfumes")}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                    activeBanner === "perfumes"
-                      ? "bg-white text-gray-900 shadow-md scale-105"
-                      : "bg-black/30 text-white/80 hover:bg-black/40"
-                  }`}
-                >
-                  👑 Perfumería Yanbal
-                </button>
-              </div>
-
               {/* Outer Golden Glow */}
               <div className="absolute -inset-2 bg-gradient-to-r from-yellow-300 via-pink-400 to-orange-400 rounded-3xl opacity-40 blur-xl group-hover:opacity-70 transition duration-700"></div>
 
-              {/* Showcase Card */}
-              <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-[#F5F5F7] transition-transform duration-300 group-hover:scale-[1.01]">
-                <div className="relative aspect-[9/16] sm:aspect-[4/5] w-full max-h-[560px] mx-auto flex items-center justify-center bg-gray-100">
+              {/* Showcase Card with the First Image */}
+              <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-gradient-to-br from-[#FF2B44] to-[#FF8C2A] transition-transform duration-300 group-hover:scale-[1.01]">
+                <div className="relative aspect-[940/788] w-full max-h-[560px] mx-auto flex items-center justify-center">
                   <Image
-                    src={activeBanner === "catalogo" ? "/catalogo-productos-yanbal.jpg" : "/perfumes-yanbal.jpg"}
-                    alt="Catálogo Real de Productos Yanbal"
+                    src="/hero-banner.jpg"
+                    alt="Afiche Principal Yanbal - ¡Haz tu pedido ya!"
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 650px"
                     priority
-                    className="object-contain object-center"
+                    className="object-cover object-center"
                   />
 
                   {/* Floating Action Pill over the image */}
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-black/80 backdrop-blur-md p-3 rounded-2xl border border-white/20">
                     <div className="flex items-center gap-2 text-white">
-                      <span className="text-base">📸</span>
+                      <span className="text-base">🎁</span>
                       <p className="text-xs sm:text-sm font-bold leading-tight">
-                        {activeBanner === "catalogo" ? "Ccori, Effective, Eau Vitale, Total Block" : "Ohm, Temptation, Osadía, Solo Elixir"}
+                        Afiche Oficial • ¡Haz tu pedido ya!
                       </p>
                     </div>
                     <button
@@ -224,7 +199,7 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
                       </svg>
-                      <span>Ver Foto</span>
+                      <span>Ampliar</span>
                     </button>
                   </div>
                 </div>
@@ -236,9 +211,9 @@ export default function Hero({ onOpenCart, onOpenPoster }: HeroProps) {
                 <span>¡Haz tu pedido ya!</span>
               </div>
 
-              <div className="hidden sm:flex absolute -bottom-3 -left-3 bg-black/85 text-yellow-300 border border-yellow-400/50 shadow-xl px-4 py-2 rounded-2xl items-center gap-2 text-xs font-bold">
+              <div className="hidden sm:flex absolute -bottom-3 -left-3 bg-black/85 text-yellow-300 border border-yellow-400/50 shadow-xl px-4 py-2 rounded-2xl items-center gap-2 text-xs font-bold font-mono">
                 <span className="text-base">✨</span>
-                <span>Instagram @rin99105</span>
+                <span>@rin99105 • +51 910 321 417</span>
               </div>
 
             </div>

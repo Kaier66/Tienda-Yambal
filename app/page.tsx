@@ -15,6 +15,12 @@ export default function Home() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isPosterOpen, setIsPosterOpen] = useState(false);
+  const [posterMode, setPosterMode] = useState<"home" | "catalogo">("home");
+
+  const handleOpenPoster = (mode: "home" | "catalogo" = "home") => {
+    setPosterMode(mode);
+    setIsPosterOpen(true);
+  };
 
   // Handle Add to cart
   const handleAddToCart = (product: Product) => {
@@ -64,19 +70,22 @@ export default function Home() {
       <Navbar
         cartCount={totalCartCount}
         onOpenCart={() => setIsCartOpen(true)}
-        onOpenPoster={() => setIsPosterOpen(true)}
+        onOpenPoster={() => handleOpenPoster("home")}
       />
 
       {/* Main Content */}
       <main className="flex-1">
-        {/* Hero Section matching the user's new poster */}
+        {/* Hero Section matching the FIRST IMAGE */}
         <Hero
           onOpenCart={() => setIsCartOpen(true)}
-          onOpenPoster={() => setIsPosterOpen(true)}
+          onOpenPoster={() => handleOpenPoster("home")}
         />
 
-        {/* Product Catalog matching the products in the image */}
-        <ProductCatalog onAddToCart={handleAddToCart} />
+        {/* Product Catalog matching the SECOND IMAGE with the 9 perfumes and more */}
+        <ProductCatalog
+          onAddToCart={handleAddToCart}
+          onOpenPerfumesPoster={() => handleOpenPoster("catalogo")}
+        />
 
         {/* How to Order Steps & Opportunity */}
         <HowToOrder />
@@ -95,10 +104,11 @@ export default function Home() {
         onClearCart={handleClearCart}
       />
 
-      {/* Lightbox for the official flyer */}
+      {/* Lightbox for the official flyers */}
       <PosterModal
         isOpen={isPosterOpen}
         onClose={() => setIsPosterOpen(false)}
+        defaultPhoto={posterMode}
       />
 
       {/* Interactive AI Product Recommender Chat */}
