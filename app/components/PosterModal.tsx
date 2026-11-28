@@ -12,19 +12,19 @@ export default function PosterModal({ isOpen, onClose }: PosterModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
       {/* Click outside to close */}
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative z-10 max-w-lg w-full bg-[#F8CDD6] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/90">
+      <div className="relative z-10 max-w-3xl w-full bg-gradient-to-br from-[#FF2B44] to-[#FF8C2A] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/90">
         
         {/* Top Header */}
-        <div className="bg-white/90 backdrop-blur-md px-5 py-3 border-b border-pink-200 flex items-center justify-between">
+        <div className="bg-white/95 backdrop-blur-md px-5 py-3 border-b border-orange-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-sm font-black tracking-widest text-[#1A1A1A]">
-              YANBAL
+              KAMI • YANBAL
             </span>
-            <span className="text-xs bg-[#B53457] text-white px-2 py-0.5 rounded-full font-bold">
+            <span className="text-xs bg-[#FF4500] text-white px-2.5 py-0.5 rounded-full font-bold">
               Afiche Oficial
             </span>
           </div>
@@ -37,35 +37,35 @@ export default function PosterModal({ isOpen, onClose }: PosterModalProps) {
         </div>
 
         {/* Poster Image */}
-        <div className="relative w-full aspect-[9/16] max-h-[75vh] bg-[#F8CDD6]">
+        <div className="relative w-full aspect-[940/788] max-h-[75vh] bg-[#FF3B30]">
           <Image
-            src="/yanbal-hero.jpg"
-            alt="Afiche Yanbal - Estamos recibiendo pedidos"
+            src="/kami-hero.jpg"
+            alt="Afiche Kami Mi Tienda - Productos Yanbal"
             fill
-            sizes="(max-width: 768px) 100vw, 500px"
+            sizes="(max-width: 768px) 100vw, 800px"
             className="object-contain object-center"
             priority
           />
         </div>
 
         {/* Bottom CTA bar */}
-        <div className="p-4 bg-white/95 backdrop-blur-sm border-t border-pink-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 bg-white/95 backdrop-blur-sm border-t border-orange-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-center sm:text-left">
             <p className="text-xs font-bold text-gray-900">
-              Estamos recibiendo pedidos 🧡
+              ¡Haz tu pedido ya! • Kami - Mi Tienda 🧡
             </p>
-            <p className="text-[11px] text-gray-500">
-              Haz tu pedido ahora con atención directa
+            <p className="text-[11px] text-gray-600">
+              WhatsApp: +51 935 22 11 36 • @mitienditakami
             </p>
           </div>
 
           <a
-            href="https://wa.me/?text=%C2%A1Hola!%20Vi%20el%20afiche%20de%20Yanbal%20y%20quiero%20hacer%20un%20pedido%20%F0%9F%A7%A1"
+            href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Vi%20tu%20afiche%20y%20quiero%20hacer%20un%20pedido%20de%20Yanbal%20%F0%9F%A7%A1"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm"
           >
-            <span>Pedir por WhatsApp</span>
+            <span>Pedir por WhatsApp (+51 935 22 11 36)</span>
           </a>
         </div>
       </div>

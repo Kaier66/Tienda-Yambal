@@ -13,6 +13,113 @@ export interface Product {
 }
 
 export const YANBAL_PRODUCTS: Product[] = [
+  // Productos de la Imagen Principal (Pedestal de Piedra)
+  {
+    id: "sentiva-extracto-divino",
+    name: "Sentiva Extracto Divino Rostro",
+    subtitle: "Tratamiento Antiedad Global Multiacción",
+    category: "facial",
+    price: 139.00,
+    originalPrice: 195.00,
+    tag: "Lujo Yanbal",
+    description: "La joya antiedad de Yanbal con cáliz de uva. Actúa contra los 10 signos del envejecimiento: firmeza, arrugas, luminosidad, nutrición y efecto tensor.",
+    rating: 5.0,
+    imageEmoji: "🏺",
+    badge: "Línea Divina"
+  },
+  {
+    id: "mascarilla-purificante-detox",
+    name: "Mascarilla Purificante Detox Facial",
+    subtitle: "Carbón Activo y Arcilla Blanca Matificante",
+    category: "facial",
+    price: 46.00,
+    originalPrice: 65.00,
+    tag: "Control Grasa",
+    description: "Limpia y desintoxica profundamente los poros en 15 minutos. Remueve impurezas, puntos negros y controla el brillo dejando la piel limpia y suave.",
+    rating: 4.9,
+    imageEmoji: "🖤",
+    badge: "Favorito Detox"
+  },
+  {
+    id: "exfoliante-facial-energizante",
+    name: "Exfoliante Facial Energizante",
+    subtitle: "Con Mentol Refrescante y Semillas Naturales",
+    category: "facial",
+    price: 44.00,
+    originalPrice: 62.00,
+    tag: "Frescura Total",
+    description: "Exfoliación suave pero efectiva que renueva la textura del cutis. El mentol revitaliza la piel apagada y cansada al instante.",
+    rating: 4.8,
+    imageEmoji: "❄️",
+    badge: "Efecto Frío"
+  },
+  {
+    id: "microexfoliante-alisa-lineas",
+    name: "Microexfoliante Alisa Líneas & Renueva",
+    subtitle: "Renovador Facial con Ácido Glicólico",
+    category: "facial",
+    price: 52.00,
+    originalPrice: 74.00,
+    tag: "Efecto Peeling",
+    description: "Microdermoabrasión en casa que afina la textura cutánea, desvanece manchas superficiales y alisa visiblemente las líneas finas de expresión.",
+    rating: 4.9,
+    imageEmoji: "✨",
+    badge: "Peeling Suave"
+  },
+  {
+    id: "mascarilla-facial-reafirmante",
+    name: "Mascarilla Facial Reafirmante Hidratante",
+    subtitle: "Efecto Tensor y Luminosidad Inmediata",
+    category: "facial",
+    price: 48.00,
+    originalPrice: 68.00,
+    tag: "Spa en Casa",
+    description: "Tratamiento intensivo en crema rosa que nutre, aporta elasticidad y deja un brillo saludable de piel descansada.",
+    rating: 4.8,
+    imageEmoji: "🌸",
+    badge: "Top Ventas"
+  },
+  {
+    id: "oleo-reparador-intensivo",
+    name: "Suero Óleo Reparador Intensivo",
+    subtitle: "Concentrado con 9 Aceites Naturales Botánicos",
+    category: "facial",
+    price: 89.00,
+    originalPrice: 125.00,
+    tag: "Nutrición Pura",
+    description: "Gotas de juventud con aceites de chía, jojoba, aguacate y rosa mosqueta. Repara la barrera cutánea sin dejar sensación grasa.",
+    rating: 5.0,
+    imageEmoji: "💧",
+    badge: "Gotas de Juventud"
+  },
+  {
+    id: "mascara-ultra-definicion",
+    name: "Máscara de Pestañas Ultra Definición",
+    subtitle: "Largo Extremo y Cero Grumos",
+    category: "maquillaje",
+    price: 38.00,
+    originalPrice: 55.00,
+    tag: "Mirada Impacto",
+    description: "Separa y alarga cada pestaña desde la raíz hasta las puntas con su cepillo de precisión. Resistente al agua y de larga duración.",
+    rating: 4.9,
+    imageEmoji: "👁️",
+    badge: "Ultra Long"
+  },
+  {
+    id: "hydra-lip-larga-duracion-barra",
+    name: "Hydra-Lip Labial Larga Duración en Barra",
+    subtitle: "Color Intenso e Hidratación Continua",
+    category: "maquillaje",
+    price: 36.00,
+    originalPrice: 50.00,
+    tag: "Larga Duración",
+    description: "Labial cremoso en barra de acabado mate aterciopelado. Pigmentación de alto impacto que cuida y suaviza tus labios durante el día.",
+    rating: 4.8,
+    imageEmoji: "💄",
+    badge: "Imperdible"
+  },
+
+  // Protectores Solares y Cuidado Icónico
   {
     id: "total-block-100",
     name: "Total Block SPF 100",
@@ -20,24 +127,24 @@ export const YANBAL_PRODUCTS: Product[] = [
     category: "bloqueadores",
     price: 69.00,
     originalPrice: 95.00,
-    tag: "Más Vendido",
+    tag: "Nº 1 en Perú",
     description: "Máxima protección contra el 100% de los rayos dañinos (UVA, UVB, Luz Azul y radicales libres). Textura ligera y rápida absorción.",
     rating: 4.9,
     imageEmoji: "☀️",
-    badge: "Top Ventas"
+    badge: "N° 1 en Ventas"
   },
   {
     id: "total-block-fluido-matificante",
     name: "Total Block Fluido Matificante SPF 50+",
-    subtitle: "Protector Facial Toque Seco",
+    subtitle: "Protector Facial Toque Seco Antibrillo",
     category: "bloqueadores",
     price: 62.00,
     originalPrice: 85.00,
-    tag: "Antibrillo",
+    tag: "Antibrillo 12H",
     description: "Especialmente formulado para el rostro. Controla el brillo hasta por 12 horas, dejando un acabado mate sedoso sin efecto blanco.",
     rating: 4.8,
     imageEmoji: "🧴",
-    badge: "Efecto Mate"
+    badge: "Toque Seco"
   },
   {
     id: "total-block-dermo",
@@ -46,7 +153,7 @@ export const YANBAL_PRODUCTS: Product[] = [
     category: "bloqueadores",
     price: 64.00,
     originalPrice: 88.00,
-    tag: "Dermo-Cuidado",
+    tag: "Piel Sensible",
     description: "Fórmula de alta tolerancia con activos hidratantes y calmantes. Ideal para uso diario en todo tipo de piel, incluso sensible.",
     rating: 4.9,
     imageEmoji: "🛡️"
@@ -75,42 +182,6 @@ export const YANBAL_PRODUCTS: Product[] = [
     description: "Rellena visiblemente la piel y aporta una hidratación profunda y continua durante todo el día. Deja el rostro fresco y radiante.",
     rating: 4.9,
     imageEmoji: "💧"
-  },
-  {
-    id: "perfect-balance",
-    name: "Perfect Balance Crema Matificante",
-    subtitle: "Hidratante con Ácido Salicílico y Niacinamida",
-    category: "facial",
-    price: 55.00,
-    originalPrice: 75.00,
-    tag: "Piel Mixta/Grasa",
-    description: "Equilibra la hidratación mientras minimiza la apariencia de poros y previene impurezas sin resecar.",
-    rating: 4.7,
-    imageEmoji: "🌿"
-  },
-  {
-    id: "mascarilla-facial-reafirmante",
-    name: "Mascarilla Facial Reafirmante Hidratante",
-    subtitle: "Doble Acción Rejuvenecedora",
-    category: "facial",
-    price: 48.00,
-    originalPrice: 68.00,
-    tag: "Spa en Casa",
-    description: "Brinda un efecto tensor inmediato y nutrición profunda. Recupera la luminosidad y frescura natural de tu cutis.",
-    rating: 4.8,
-    imageEmoji: "🌸"
-  },
-  {
-    id: "serum-primer-antiedad",
-    name: "Serum Primer Antiedad",
-    subtitle: "Preparador de Piel con Ácido Hialurónico",
-    category: "maquillaje",
-    price: 58.00,
-    originalPrice: 82.00,
-    tag: "Acabado Perfecto",
-    description: "Prepara y alisa la textura de la piel antes de la base, prolongando la duración del maquillaje y difuminando poros.",
-    rating: 4.9,
-    imageEmoji: "💎"
   },
   {
     id: "temptation-eau-de-parfum",
@@ -185,48 +256,12 @@ export const YANBAL_PRODUCTS: Product[] = [
     description: "Fórmula micronizada que sella la base sin acartonar, disimula líneas finas y viene en elegante polvera con espejo.",
     rating: 4.8,
     imageEmoji: "🪞"
-  },
-  {
-    id: "rubor-compacto",
-    name: "Rubor en Polvo Satín",
-    subtitle: "Color Natural y Luminosidad para Mejillas",
-    category: "maquillaje",
-    price: 52.00,
-    originalPrice: 72.00,
-    tag: "Tono Rosado",
-    description: "Textura ultrafina que se funde perfectamente con la piel, aportando un rubor juvenil y radiante.",
-    rating: 4.7,
-    imageEmoji: "🎀"
-  },
-  {
-    id: "corrector-en-barra-full-cover",
-    name: "Corrector en Barra Full Cover",
-    subtitle: "Oculta Ojeras e Imperfecciones al Instante",
-    category: "maquillaje",
-    price: 38.00,
-    originalPrice: 54.00,
-    tag: "Cobertura Total",
-    description: "Fórmula cremosa en barra retráctil de fácil aplicación que se difumina sin marcar arruguitas.",
-    rating: 4.8,
-    imageEmoji: "🪄"
-  },
-  {
-    id: "barra-multiuso-ya",
-    name: "Barra Multiuso 'Ya!' Yanbal",
-    subtitle: "Color para Labios, Ojos y Mejillas",
-    category: "maquillaje",
-    price: 32.00,
-    originalPrice: 45.00,
-    tag: "Práctico & Rápido",
-    description: "El producto infaltable en tu cartera. Desliza y difumina con los dedos para un look fresco en segundos.",
-    rating: 4.7,
-    imageEmoji: "⚡"
   }
 ];
 
 export const CATEGORIES = [
   { id: "all", label: "Todos los Productos" },
-  { id: "facial", label: "Cuidado Facial" },
+  { id: "facial", label: "Cuidado Facial & Sentiva" },
   { id: "bloqueadores", label: "Total Block & Solares" },
   { id: "perfumes", label: "Perfumes & Colonias" },
   { id: "maquillaje", label: "Maquillaje & Labios" },

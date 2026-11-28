@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8D1DA;
+  --background: #FFF8F5;
   --foreground: #1A1A1A;
 }
 
@@ -17,12 +17,12 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1c1cb;
+  background: #fed7aa;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d88398;
+  background: #fb923c;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c26980;
+  background: #ea580c;
 }

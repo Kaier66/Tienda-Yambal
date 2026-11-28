@@ -25,20 +25,20 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
 
   const initialChips = [
+    "🏺 Sentiva Extracto Divino",
+    "🖤 Mascarilla Détox Carbón",
     "☀️ Protector para piel grasa",
-    "🧴 Rutina para arrugas y líneas",
     "💧 Piel seca o deshidratada",
     "🛡️ Diferencias Protectores Solares",
+    "👁️ Pestañas Ultra Definición",
     "🌸 Perfume dulce o seductor",
-    "💄 Labiales mate intransferibles",
-    "🎁 Ideas para regalo especial",
   ];
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome-1",
       sender: "bot",
-      text: "¡Hola! 🌸 Soy tu Asesora de Belleza Yanbal. Estoy aquí para recomendarte el producto ideal según tu tipo de piel, ocasión o necesidad. ¿En qué te puedo asesorar hoy? 🧡",
+      text: "¡Hola! 🪷 Soy tu Asesora de Belleza Yanbal en Kami - Mi Tienda. Estoy aquí para recomendarte el producto ideal según tu tipo de piel, ocasión o necesidad. ¿En qué te puedo asesorar hoy? 🧡",
       followUpChips: initialChips,
       timestamp: "Ahora",
     },
@@ -86,7 +86,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
 
       setMessages((prev) => [...prev, botMsg]);
       setIsTyping(false);
-    }, 500);
+    }, 450);
   };
 
   const handleAddProduct = (product: Product) => {
@@ -102,7 +102,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
       {
         id: "welcome-" + Date.now(),
         sender: "bot",
-        text: "¡Chat reiniciado! 🌸 Cuéntame qué producto o necesidad tienes y con gusto te daré las mejores recomendaciones Yanbal.",
+        text: "¡Chat reiniciado! 🪷 Cuéntame qué producto o necesidad tienes y con gusto te daré las mejores recomendaciones Yanbal.",
         followUpChips: initialChips,
         timestamp: "Ahora",
       },
@@ -115,8 +115,8 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
       <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end">
         {/* Tooltip de bienvenida interactivo */}
         {showCallout && !isOpen && (
-          <div className="relative mb-3 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-2xl border-2 border-[#F2A4B8] text-xs text-gray-800 max-w-xs flex items-center gap-2.5 animate-bounce">
-            <span className="text-xl">🌸</span>
+          <div className="relative mb-3 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-2xl border-2 border-[#FF5833] text-xs text-gray-800 max-w-xs flex items-center gap-2.5 animate-bounce">
+            <span className="text-xl">🪷</span>
             <span className="font-bold text-gray-900 leading-tight">
               ¿Dudas con tu piel? Te recomiendo el producto ideal 🧡
             </span>
@@ -131,7 +131,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
               ✕
             </button>
             {/* Arrow triangle */}
-            <div className="absolute -bottom-2 right-8 w-4 h-4 bg-white border-b-2 border-r-2 border-[#F2A4B8] transform rotate-45"></div>
+            <div className="absolute -bottom-2 right-8 w-4 h-4 bg-white border-b-2 border-r-2 border-[#FF5833] transform rotate-45"></div>
           </div>
         )}
 
@@ -142,25 +142,25 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
             setShowCallout(false);
           }}
           aria-label="Abrir Asistente de Recomendaciones Yanbal"
-          className="group relative flex items-center gap-2.5 bg-gradient-to-r from-[#1A1A1A] via-[#2D121B] to-[#1A1A1A] hover:from-[#B53457] hover:to-[#E35278] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-pink-300/50"
+          className="group relative flex items-center gap-2.5 bg-gradient-to-r from-[#FF2B44] via-[#FF5833] to-[#FF8C2A] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer border-2 border-white/60"
         >
           {/* Animated online green badge */}
           <span className="relative flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border border-white"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border border-white"></span>
           </span>
 
-          <span className="text-2xl filter drop-shadow">🌸</span>
+          <span className="text-2xl filter drop-shadow">🪷</span>
           <div className="hidden sm:flex flex-col text-left leading-none">
-            <span className="font-extrabold text-xs tracking-wide">
-              Asesora en Vivo
+            <span className="font-black text-xs tracking-wide">
+              Asesora Kami
             </span>
-            <span className="text-[10px] text-pink-200 font-serif italic">
+            <span className="text-[10px] text-yellow-200 font-medium">
               Consultora Yanbal
             </span>
           </div>
 
-          <span className="bg-[#E35278] text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">
+          <span className="bg-white text-[#FF2E44] text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse shadow-xs">
             IA
           </span>
         </button>
@@ -168,27 +168,27 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
 
       {/* Ventana de Chat Adaptada a la Tienda */}
       {isOpen && (
-        <div className="fixed inset-0 sm:inset-auto sm:bottom-22 sm:right-6 z-50 w-full sm:w-[440px] sm:max-h-[640px] h-full sm:h-[84vh] bg-[#FFF5F7] sm:rounded-3xl shadow-2xl flex flex-col border-2 border-pink-200 overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
+        <div className="fixed inset-0 sm:inset-auto sm:bottom-22 sm:right-6 z-50 w-full sm:w-[440px] sm:max-h-[640px] h-full sm:h-[84vh] bg-[#FFF8F5] sm:rounded-3xl shadow-2xl flex flex-col border-2 border-orange-200 overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
           
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#1A1A1A] via-[#351421] to-[#1A1A1A] text-white px-5 py-4 flex items-center justify-between border-b border-pink-300/30 shrink-0">
+          <div className="bg-gradient-to-r from-[#FF2B44] via-[#FF5833] to-[#FF8C2A] text-white px-5 py-4 flex items-center justify-between border-b border-orange-300/30 shrink-0 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="relative w-11 h-11 rounded-full bg-gradient-to-br from-[#F8CDD6] to-[#E35278] flex items-center justify-center text-2xl shadow-inner border border-white/40">
-                <span>🌸</span>
-                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-black rounded-full"></span>
+              <div className="relative w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl shadow-inner border border-white/40">
+                <span>🪷</span>
+                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-black text-sm text-white tracking-tight">
-                    Asesora de Belleza Yanbal
+                    Kami • Asesora Yanbal
                   </h3>
-                  <span className="text-[10px] bg-[#E35278] text-white font-bold px-1.5 py-0.5 rounded-full">
+                  <span className="text-[10px] bg-white text-[#FF2E44] font-black px-1.5 py-0.5 rounded-full">
                     En Vivo
                   </span>
                 </div>
-                <p className="text-[11px] text-pink-200 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>En línea • Recomendaciones personalizadas</span>
+                <p className="text-[11px] text-yellow-100 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                  <span>En línea • WhatsApp: +51 935 22 11 36</span>
                 </p>
               </div>
             </div>
@@ -197,14 +197,14 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
               <button
                 onClick={handleResetChat}
                 title="Reiniciar chat"
-                className="p-1.5 rounded-full hover:bg-white/10 text-gray-300 hover:text-white transition cursor-pointer text-xs"
+                className="p-1.5 rounded-full hover:bg-white/20 text-white transition cursor-pointer text-xs"
               >
                 🔄
               </button>
               <button
                 onClick={() => setIsOpen(false)}
                 title="Cerrar chat"
-                className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition cursor-pointer text-base font-bold"
+                className="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer text-base font-bold"
               >
                 ✕
               </button>
@@ -212,8 +212,8 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
           </div>
 
           {/* Subheader banner */}
-          <div className="bg-[#F8D4DE] px-4 py-1.5 text-[11px] text-[#7A283B] font-medium flex items-center justify-between border-b border-pink-200">
-            <span>✨ Asesoría dermatológica y cosmética personalizada</span>
+          <div className="bg-orange-100 px-4 py-1.5 text-[11px] text-[#C2410C] font-semibold flex items-center justify-between border-b border-orange-200">
+            <span>✨ Asesoría directa • Envíos a todo el Perú</span>
             <span className="text-xs">🧡</span>
           </div>
 
@@ -231,7 +231,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                   className={`max-w-[90%] rounded-2xl p-3.5 text-xs leading-relaxed shadow-xs ${
                     msg.sender === "user"
                       ? "bg-[#1A1A1A] text-white rounded-br-xs"
-                      : "bg-white text-gray-800 border border-pink-100 rounded-bl-xs"
+                      : "bg-white text-gray-800 border border-orange-100 rounded-bl-xs"
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
@@ -240,7 +240,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                 {/* Fichas Interactivas dentro del Chat */}
                 {msg.products && msg.products.length > 0 && (
                   <div className="mt-3 w-full space-y-2.5">
-                    <p className="text-[11px] font-black uppercase tracking-wider text-[#9B2C47]">
+                    <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">
                       Productos Recomendados:
                     </p>
                     <div className="space-y-2.5">
@@ -249,9 +249,9 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                         return (
                           <div
                             key={product.id}
-                            className="bg-white rounded-2xl p-3.5 border-2 border-pink-100 shadow-sm flex items-center justify-between gap-3 hover:border-[#B53457] transition-all"
+                            className="bg-white rounded-2xl p-3.5 border border-orange-200 shadow-sm flex items-center justify-between gap-3 hover:border-[#FF4500] transition-all"
                           >
-                            <div className="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center text-2xl shrink-0 border border-pink-100">
+                            <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-2xl shrink-0 border border-orange-100">
                               {product.imageEmoji}
                             </div>
 
@@ -263,11 +263,11 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                                 {product.subtitle}
                               </p>
                               <div className="flex items-center gap-2 mt-1">
-                                <span className="text-xs font-black text-[#B53457]">
+                                <span className="text-xs font-black text-[#FF4500]">
                                   S/ {product.price.toFixed(2)}
                                 </span>
                                 {product.badge && (
-                                  <span className="text-[9px] bg-pink-100 text-[#8B2642] px-2 py-0.5 rounded-full font-bold">
+                                  <span className="text-[9px] bg-orange-100 text-[#C2410C] px-2 py-0.5 rounded-full font-bold">
                                     {product.badge}
                                   </span>
                                 )}
@@ -275,22 +275,22 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                             </div>
 
                             <div className="flex flex-col gap-1.5 shrink-0">
-                              {/* Botón + Pedir: Agrega al carrito */}
+                              {/* Botón + Pedir */}
                               <button
                                 onClick={() => handleAddProduct(product)}
                                 className={`text-[11px] font-bold py-1.5 px-3 rounded-xl transition cursor-pointer flex items-center justify-center gap-1 shadow-xs ${
                                   isAdded
                                     ? "bg-emerald-600 text-white"
-                                    : "bg-[#1A1A1A] hover:bg-[#333] text-white"
+                                    : "bg-[#1A1A1A] hover:bg-[#FF4500] text-white"
                                 }`}
                               >
                                 {isAdded ? "✓ ¡Listo!" : "+ Pedir"}
                               </button>
 
-                              {/* Botón WhatsApp directo */}
+                              {/* Botón WhatsApp directo con el número oficial */}
                               <a
-                                href={`https://wa.me/?text=${encodeURIComponent(
-                                  `¡Hola! La asesora me recomendó el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) 🧡`
+                                href={`https://wa.me/51935221136?text=${encodeURIComponent(
+                                  `¡Hola Kami! La asesora me recomendó el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) 🧡`
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -313,7 +313,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                       <button
                         key={idx}
                         onClick={() => handleSendMessage(chip)}
-                        className="text-[11px] font-medium bg-white hover:bg-[#FCEBF0] text-[#7A283B] border border-pink-200 hover:border-[#B53457] px-3 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer text-left active:scale-95"
+                        className="text-[11px] font-semibold bg-white hover:bg-orange-50 text-[#C2410C] border border-orange-200 hover:border-[#FF4500] px-3 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer text-left active:scale-95"
                       >
                         {chip}
                       </button>
@@ -323,17 +323,17 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
               </div>
             ))}
 
-            {/* Indicador visual animado de 'La Asesora está buscando tu recomendación...' */}
+            {/* Indicador animado */}
             {isTyping && (
-              <div className="flex items-center gap-2.5 text-xs text-gray-700 bg-white border border-pink-200 px-4 py-3 rounded-2xl w-fit shadow-xs animate-pulse">
-                <span className="text-base">🌸</span>
-                <span className="font-semibold text-xs text-[#7A283B]">
+              <div className="flex items-center gap-2.5 text-xs text-gray-700 bg-white border border-orange-200 px-4 py-3 rounded-2xl w-fit shadow-xs animate-pulse">
+                <span className="text-base">🪷</span>
+                <span className="font-semibold text-xs text-[#C2410C]">
                   La Asesora está buscando tu recomendación...
                 </span>
                 <div className="flex gap-1 ml-1">
-                  <span className="w-2 h-2 rounded-full bg-[#B53457] animate-bounce"></span>
-                  <span className="w-2 h-2 rounded-full bg-[#B53457] animate-bounce [animation-delay:0.2s]"></span>
-                  <span className="w-2 h-2 rounded-full bg-[#B53457] animate-bounce [animation-delay:0.4s]"></span>
+                  <span className="w-2 h-2 rounded-full bg-[#FF4500] animate-bounce"></span>
+                  <span className="w-2 h-2 rounded-full bg-[#FF4500] animate-bounce [animation-delay:0.2s]"></span>
+                  <span className="w-2 h-2 rounded-full bg-[#FF4500] animate-bounce [animation-delay:0.4s]"></span>
                 </div>
               </div>
             )}
@@ -342,7 +342,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
           </div>
 
           {/* Input Footer */}
-          <div className="p-3 bg-white border-t border-pink-200 shrink-0">
+          <div className="p-3 bg-white border-t border-orange-200 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -354,8 +354,8 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                 type="text"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
-                placeholder="Escribe tu consulta o tipo de piel..."
-                className="flex-1 bg-[#FFF5F7] border border-pink-200 rounded-full px-4 py-2.5 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#B53457] focus:bg-white"
+                placeholder="Escribe tu consulta (ej. piel grasa, manchas, Sentiva...)"
+                className="flex-1 bg-orange-50/50 border border-orange-200 rounded-full px-4 py-2.5 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF4500] focus:bg-white"
               />
 
               <button
@@ -363,7 +363,7 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
                 disabled={!inputMessage.trim()}
                 className={`w-10 h-10 rounded-full flex items-center justify-center transition shrink-0 ${
                   inputMessage.trim()
-                    ? "bg-[#B53457] text-white hover:bg-[#962544] cursor-pointer shadow-md active:scale-95"
+                    ? "bg-[#FF4500] text-white hover:bg-[#E03E00] cursor-pointer shadow-md active:scale-95"
                     : "bg-gray-200 text-gray-400 cursor-not-allowed"
                 }`}
               >
@@ -374,14 +374,14 @@ export default function ProductRecommenderChat({ onAddToCart }: ProductRecommend
             </form>
 
             <div className="flex items-center justify-between text-[10px] text-gray-400 mt-2 px-2">
-              <span>Yanbal Belleza & Consultoría Oficial</span>
+              <span>Kami • Consultora Oficial</span>
               <a
-                href="https://wa.me/?text=%C2%A1Hola!%20Quiero%20asesor%C3%ADa%20personalizada%20con%20una%20consultora%20Yanbal%20%F0%9F%A7%A1"
+                href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Quiero%20asesor%C3%ADa%20personalizada%20%F0%9F%A7%A1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-700 font-bold hover:underline"
               >
-                Hablar con Consultora en WhatsApp
+                Hablar con Kami en WhatsApp (+51 935 22 11 36)
               </a>
             </div>
           </div>

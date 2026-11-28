@@ -59,7 +59,7 @@ export default function Home() {
   const totalCartCount = cartItems.reduce((acc, curr) => acc + curr.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8CDD6]">
+    <div className="min-h-screen flex flex-col bg-[#FFF8F5]">
       {/* Navigation */}
       <Navbar
         cartCount={totalCartCount}
@@ -69,7 +69,7 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="flex-1">
-        {/* Hero Section matching the user's poster */}
+        {/* Hero Section matching the user's new poster */}
         <Hero
           onOpenCart={() => setIsCartOpen(true)}
           onOpenPoster={() => setIsPosterOpen(true)}
@@ -78,7 +78,7 @@ export default function Home() {
         {/* Product Catalog matching the products in the image */}
         <ProductCatalog onAddToCart={handleAddToCart} />
 
-        {/* How to Order Steps & Guarantee */}
+        {/* How to Order Steps & Opportunity */}
         <HowToOrder />
       </main>
 
@@ -107,7 +107,7 @@ export default function Home() {
       {/* Floating Bottom Quick Bar for Mobile */}
       <div className="fixed bottom-4 left-4 right-4 z-30 flex items-center justify-between gap-3 sm:hidden">
         <a
-          href="https://wa.me/?text=%C2%A1Hola!%20Quiero%20hacer%20un%20pedido%20de%20Yanbal%20%F0%9F%A7%A1"
+          href="https://wa.me/51935221136?text=%C2%A1Hola%20Kami!%20Quiero%20hacer%20un%20pedido%20de%20Yanbal%20%F0%9F%A7%A1"
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 px-4 rounded-full font-bold text-xs shadow-xl active:scale-95 transition"

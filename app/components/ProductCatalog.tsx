@@ -36,14 +36,14 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
     <section id="productos" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-        <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#B53457] bg-white/70 px-4 py-1.5 rounded-full border border-pink-200">
-          Catálogo & Productos de Campaña
+        <span className="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#FF4500] bg-orange-100/80 px-4 py-1.5 rounded-full border border-orange-200">
+          ✨ Catálogo Kami - Mi Tienda
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1A1A1A] tracking-tight">
           Productos Destacados Yanbal
         </h2>
-        <p className="text-sm sm:text-base text-[#5A303D]">
-          Selecciona tus productos favoritos y agrégalos a tu lista. Al finalizar podrás enviarnos todo el pedido en un solo mensaje por WhatsApp.
+        <p className="text-sm sm:text-base text-gray-600">
+          Selecciona tus productos favoritos y agrégalos a tu lista. Al finalizar podrás enviarnos todo tu pedido en un solo mensaje a WhatsApp (+51 935 22 11 36).
         </p>
       </div>
 
@@ -59,8 +59,8 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
                   active
-                    ? "bg-[#1A1A1A] text-white shadow-md scale-105"
-                    : "bg-white/80 text-gray-700 hover:bg-white border border-pink-200"
+                    ? "bg-[#FF4500] text-white shadow-md scale-105"
+                    : "bg-white text-gray-700 hover:bg-orange-50 border border-orange-200"
                 }`}
               >
                 {cat.label}
@@ -76,7 +76,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar producto..."
-            className="w-full bg-white/90 border border-pink-200 rounded-full pl-10 pr-4 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#B53457] focus:bg-white"
+            className="w-full bg-white border border-orange-200 rounded-full pl-10 pr-4 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF4500] shadow-xs"
           />
           <svg
             className="w-4 h-4 text-gray-400 absolute left-3.5 top-3"
@@ -94,7 +94,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-2.5 text-xs text-gray-400 hover:text-gray-600"
+              className="absolute right-3 top-2.5 text-xs text-gray-400 hover:text-gray-600 cursor-pointer"
             >
               ✕
             </button>
@@ -104,7 +104,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
 
       {/* Products Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="bg-white/80 rounded-3xl p-12 text-center max-w-md mx-auto border border-pink-200">
+        <div className="bg-white rounded-3xl p-12 text-center max-w-md mx-auto border border-orange-200 shadow-sm">
           <p className="text-4xl mb-3">🔍</p>
           <h3 className="text-lg font-bold text-gray-800 mb-1">
             No encontramos productos
@@ -117,7 +117,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
               setSelectedCategory("all");
               setSearchQuery("");
             }}
-            className="text-xs font-bold text-[#B53457] underline cursor-pointer"
+            className="text-xs font-bold text-[#FF4500] underline cursor-pointer"
           >
             Ver todos los productos
           </button>
@@ -137,34 +137,34 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
             return (
               <div
                 key={product.id}
-                className="group bg-white/90 hover:bg-white rounded-3xl p-5 border border-[#F2C2CE] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 relative"
+                className="group bg-white hover:bg-white rounded-3xl p-5 border border-orange-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 relative"
               >
                 {/* Badges */}
                 <div className="flex items-center justify-between gap-1 mb-3">
                   {product.badge ? (
-                    <span className="text-[11px] font-black uppercase tracking-wider bg-[#B53457] text-white px-2.5 py-1 rounded-full shadow-xs">
+                    <span className="text-[11px] font-black uppercase tracking-wider bg-gradient-to-r from-[#FF2B44] to-[#FF5833] text-white px-2.5 py-1 rounded-full shadow-xs">
                       {product.badge}
                     </span>
                   ) : (
-                    <span className="text-[11px] font-bold text-[#8B2642] bg-pink-100/80 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-[#C2410C] bg-orange-100 px-2.5 py-0.5 rounded-full">
                       {product.tag || "Yanbal"}
                     </span>
                   )}
 
                   {discount && (
-                    <span className="text-[11px] font-extrabold text-white bg-orange-500 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-extrabold text-white bg-emerald-600 px-2 py-0.5 rounded-full shadow-xs">
                       -{discount}% OFF
                     </span>
                   )}
                 </div>
 
                 {/* Product Icon & Visual Display */}
-                <div className="w-full aspect-square rounded-2xl bg-gradient-to-b from-[#FCEBEF] to-[#F8D4DE] flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300 p-4 mb-4">
+                <div className="w-full aspect-square rounded-2xl bg-gradient-to-b from-orange-50 via-amber-50 to-orange-100/60 flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300 p-4 mb-4 border border-orange-100">
                   <span className="text-6xl drop-shadow-md select-none group-hover:rotate-6 transition-transform">
                     {product.imageEmoji}
                   </span>
-                  <span className="mt-3 text-[10px] uppercase font-bold tracking-widest text-[#943F57] bg-white/70 px-3 py-0.5 rounded-full">
-                    Garantía Yanbal
+                  <span className="mt-3 text-[10px] uppercase font-black tracking-widest text-[#EA580C] bg-white/90 px-3 py-0.5 rounded-full shadow-2xs border border-orange-200">
+                    Kami • Yanbal
                   </span>
                 </div>
 
@@ -173,14 +173,14 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                   <div className="flex items-center gap-1 text-xs text-amber-500 font-bold">
                     <span>★</span>
                     <span className="text-gray-700">{product.rating.toFixed(1)}</span>
-                    <span className="text-gray-400 font-normal text-[11px]">(50+ reseñas)</span>
+                    <span className="text-gray-400 font-normal text-[11px]">(100% Original)</span>
                   </div>
 
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-[#B53457] transition-colors leading-tight">
+                  <h3 className="text-base font-bold text-gray-900 group-hover:text-[#FF4500] transition-colors leading-tight">
                     {product.name}
                   </h3>
 
-                  <p className="text-xs text-[#7A4050] font-medium leading-snug">
+                  <p className="text-xs text-[#EA580C] font-semibold leading-snug">
                     {product.subtitle}
                   </p>
 
@@ -190,7 +190,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                 </div>
 
                 {/* Price & Actions */}
-                <div className="pt-3 border-t border-pink-100 space-y-2.5">
+                <div className="pt-3 border-t border-orange-100 space-y-2.5">
                   <div className="flex items-baseline gap-2">
                     <span className="text-xl font-black text-gray-900">
                       S/ {product.price.toFixed(2)}
@@ -209,7 +209,7 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                       className={`w-full py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                         isAdded
                           ? "bg-emerald-600 text-white scale-95"
-                          : "bg-[#1A1A1A] hover:bg-[#333] text-white hover:shadow-md"
+                          : "bg-[#1A1A1A] hover:bg-[#FF4500] text-white hover:shadow-md"
                       }`}
                     >
                       {isAdded ? (
@@ -225,16 +225,16 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
                       )}
                     </button>
 
-                    {/* Direct WhatsApp single item */}
+                    {/* Direct WhatsApp single item with exact phone */}
                     <a
-                      href={`https://wa.me/?text=${encodeURIComponent(
-                        `¡Hola! Quiero pedir el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) 🧡`
+                      href={`https://wa.me/51935221136?text=${encodeURIComponent(
+                        `¡Hola Kami! Quiero pedir el producto: *${product.name}* (S/ ${product.price.toFixed(2)}) 🧡`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full py-2.5 px-2 rounded-xl text-xs font-bold bg-[#25D366]/15 hover:bg-[#25D366] text-emerald-800 hover:text-white border border-[#25D366]/30 hover:border-transparent transition-all flex items-center justify-center gap-1 text-center"
                     >
-                      <span>Pedir Directo</span>
+                      <span>WhatsApp</span>
                     </a>
                   </div>
                 </div>
